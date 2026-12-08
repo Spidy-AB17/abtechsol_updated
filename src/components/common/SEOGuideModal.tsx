@@ -32,7 +32,7 @@ export const SEOGuideModal: React.FC<SEOGuideModalProps> = ({ isOpen, onClose })
     setTimeout(() => setCopiedItem(null), 2500);
   };
 
-  const domainUrl = typeof window !== 'undefined' ? window.location.origin : 'https://abtechsol.com';
+  const domainUrl = typeof window !== 'undefined' ? window.location.origin : 'https://abtechsol.runs-on.dev';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
@@ -145,7 +145,7 @@ export const SEOGuideModal: React.FC<SEOGuideModalProps> = ({ isOpen, onClose })
                   </div>
                   <div className="flex flex-col leading-tight">
                     <span className="font-medium text-slate-800 dark:text-slate-200 text-xs">AB TechSol</span>
-                    <span className="text-[11px] text-slate-500 font-mono">https://abtechsol.com</span>
+                    <span className="text-[11px] text-slate-500 font-mono">https://abtechsol.runs-on.dev</span>
                   </div>
                 </div>
 
@@ -258,7 +258,7 @@ export const SEOGuideModal: React.FC<SEOGuideModalProps> = ({ isOpen, onClose })
                     </h4>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-300 ml-8 leading-relaxed">
-                    Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" className="text-[#0A84FF] hover:underline font-semibold inline-flex items-center gap-1">Google Search Console <ExternalLink className="w-3 h-3" /></a> and sign in with your Google account. Click <strong>"Add Property"</strong> and enter your domain (e.g. <code>https://abtechsol.com</code>).
+                    Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" className="text-[#0A84FF] hover:underline font-semibold inline-flex items-center gap-1">Google Search Console <ExternalLink className="w-3 h-3" /></a> and sign in with your Google account. Click <strong>"Add Property"</strong> and enter your domain (e.g. <code>https://abtechsol.runs-on.dev</code>).
                   </p>
                 </div>
 
@@ -309,7 +309,7 @@ export const SEOGuideModal: React.FC<SEOGuideModalProps> = ({ isOpen, onClose })
 
               {/* Crawl Timeline Notice */}
               <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
-                <strong>Timeline Note:</strong> Once submitted, Googlebot crawls the site within <strong>24 to 72 hours</strong>. When searching <code className="bg-black/20 px-1 py-0.5 rounded">site:abtechsol.com</code> on Google, you will see all your pages indexed with full titles and descriptions.
+                <strong>Timeline Note:</strong> Once submitted, Googlebot crawls the site within <strong>24 to 72 hours</strong>. When searching <code className="bg-black/20 px-1 py-0.5 rounded">site:abtechsol.runs-on.dev</code> on Google, you will see all your pages indexed with full titles and descriptions.
               </div>
             </div>
           )}

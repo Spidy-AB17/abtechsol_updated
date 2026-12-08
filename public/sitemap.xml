@@ -6,7 +6,7 @@
   
   <!-- Homepage: Primary Landing Page -->
   <url>
-    <loc>https://abtechsol.com/</loc>
+    <loc>https://abtechsol.runs-on.dev/</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,7 +14,7 @@
 
   <!-- Website & Custom Software Services -->
   <url>
-    <loc>https://abtechsol.com/#services</loc>
+    <loc>https://abtechsol.runs-on.dev/#services</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -22,7 +22,7 @@
 
   <!-- Internship Programs -->
   <url>
-    <loc>https://abtechsol.com/#internships</loc>
+    <loc>https://abtechsol.runs-on.dev/#internships</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -30,7 +30,7 @@
 
   <!-- Project Portfolio & Engineering Showcases -->
   <url>
-    <loc>https://abtechsol.com/#projects</loc>
+    <loc>https://abtechsol.runs-on.dev/#projects</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -38,7 +38,7 @@
 
   <!-- Enterprise Solutions & Architectural Systems -->
   <url>
-    <loc>https://abtechsol.com/#solutions</loc>
+    <loc>https://abtechsol.runs-on.dev/#solutions</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -46,7 +46,7 @@
 
   <!-- Transparent Pricing & Engagement Models -->
   <url>
-    <loc>https://abtechsol.com/#pricing</loc>
+    <loc>https://abtechsol.runs-on.dev/#pricing</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -54,7 +54,7 @@
 
   <!-- Interactive Project Cost Estimator -->
   <url>
-    <loc>https://abtechsol.com/#estimator</loc>
+    <loc>https://abtechsol.runs-on.dev/#estimator</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -62,7 +62,7 @@
 
   <!-- Development Process & Workflow -->
   <url>
-    <loc>https://abtechsol.com/#process</loc>
+    <loc>https://abtechsol.runs-on.dev/#process</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -70,7 +70,7 @@
 
   <!-- Tech Stack & Engineering Technologies -->
   <url>
-    <loc>https://abtechsol.com/#technologies</loc>
+    <loc>https://abtechsol.runs-on.dev/#technologies</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -78,7 +78,7 @@
 
   <!-- About AB TechSol & Technical Leadership -->
   <url>
-    <loc>https://abtechsol.com/#about</loc>
+    <loc>https://abtechsol.runs-on.dev/#about</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -86,7 +86,7 @@
 
   <!-- Engineering Insights & Tech Blog -->
   <url>
-    <loc>https://abtechsol.com/#blog</loc>
+    <loc>https://abtechsol.runs-on.dev/#blog</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -94,7 +94,7 @@
 
   <!-- Contact & Project Inquiry / Hire Developers -->
   <url>
-    <loc>https://abtechsol.com/#contact</loc>
+    <loc>https://abtechsol.runs-on.dev/#contact</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -102,7 +102,7 @@
 
   <!-- Careers -->
   <url>
-    <loc>https://abtechsol.com/#careers</loc>
+    <loc>https://abtechsol.runs-on.dev/#careers</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -110,7 +110,7 @@
 
   <!-- Legal & Privacy Policy -->
   <url>
-    <loc>https://abtechsol.com/#privacy</loc>
+    <loc>https://abtechsol.runs-on.dev/#privacy</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
@@ -118,7 +118,7 @@
 
   <!-- Terms of Service -->
   <url>
-    <loc>https://abtechsol.com/#terms</loc>
+    <loc>https://abtechsol.runs-on.dev/#terms</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

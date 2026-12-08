@@ -1,4 +1,4 @@
-# Robots.txt for AB TechSol (https://abtechsol.com)
+# Robots.txt for AB TechSol (https://abtechsol.runs-on.dev)
 # Allow all search engines and crawlers to index the website
 
 User-agent: *
@@ -19,5 +19,5 @@ Allow: /
 Disallow: /admin
 
 # Host and Sitemap locations
-Host: https://abtechsol.com
-Sitemap: https://abtechsol.com/sitemap.xml
+Host: https://abtechsol.runs-on.dev
+Sitemap: https://abtechsol.runs-on.dev/sitemap.xml
