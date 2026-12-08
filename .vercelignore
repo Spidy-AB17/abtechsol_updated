@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+coverage
+supabase/.temp
+supabase/.branches
+# Local env points at the local Supabase; production uses Vercel env vars.
+.env
+.env.*
+!.env.example
