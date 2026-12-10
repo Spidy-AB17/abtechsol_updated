@@ -1,41 +1,83 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useReducedMotion, useScroll } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
 import { internshipPrograms } from '../../data/internshipsData';
-import { Reveal, Skyline, StatBox } from '../common/ui';
+import { Reveal, StatBox } from '../common/ui';
+import { LaunchScene } from './LaunchScene';
 
-/** Stats strip over a line-art skyline. Every number is derived from the site's own data. */
-export const StatsBand: React.FC<{ onSeeProcess: () => void }> = ({ onSeeProcess }) => (
-  <section className="py-6 lg:py-10 bg-white">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <Reveal>
-        <div className="relative overflow-hidden rounded-[32px] border border-[#BAE6FD]/70 bg-gradient-to-b from-[#F0F9FF] via-[#F7FCFF] to-white px-5 pt-10 pb-40 sm:px-10 sm:pt-12 sm:pb-48">
-          <Skyline className="absolute inset-x-0 bottom-0 w-full h-44 sm:h-56 text-[#BAE6FD]" fillClassName="fill-white" />
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 text-center lg:text-left">
-              <h2 className="font-display text-[1.6rem] sm:text-[2rem] leading-[1.1] font-semibold uppercase tracking-[0.02em] text-[#0B1A33]">
-                Take your idea to
-                <span className="block text-[#0596D9]">launch day</span>
-              </h2>
-              <button
-                onClick={onSeeProcess}
-                className="mt-6 inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0B1A33] group cursor-pointer"
-              >
-                <span className="relative w-12 h-12 rounded-full bg-[#027DBC] text-white flex items-center justify-center shadow-[0_0_0_8px_rgba(14,165,233,0.15)] group-hover:bg-[#0369A1] group-active:scale-95 transition">
-                  <ArrowRight className="w-5 h-5" />
-                </span>
-                See how we work
-              </button>
-            </div>
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-y-8 sm:divide-x divide-slate-200">
-              <StatBox top="Services" bottom="we offer" value={String(servicesData.length)} />
-              <StatBox top="Internship" bottom="tracks" value={String(internshipPrograms.length)} />
-              <StatBox top="Steps in our" bottom="build process" value="7" />
-              <StatBox top="Code & IP" bottom="ownership" value="100%" />
-            </div>
+// Every number is derived from the site's own data (or is a fixed fact of how we work).
+const stats = [
+  { top: 'Services', bottom: 'we offer', value: String(servicesData.length) },
+  { top: 'Internship', bottom: 'tracks', value: String(internshipPrograms.length) },
+  { top: 'Steps in our', bottom: 'build process', value: '7' },
+  { top: 'Code & IP', bottom: 'ownership', value: '100%' },
+];
+
+/** Full-bleed sunrise panorama right after the hero: headline, stats and a link to the process, over an illustrated city. */
+export const StatsBand: React.FC<{ onSeeProcess: () => void }> = ({ onSeeProcess }) => {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = !!useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+
+  return (
+    <section
+      ref={ref}
+      aria-labelledby="launch-day-title"
+      className="relative isolate w-full max-w-[1536px] mx-auto overflow-hidden bg-[#E0F2FE] min-h-[560px] lg:aspect-[2.7] lg:min-h-[420px]"
+    >
+      {/* Below lg the scene is wider than the section and pinned 100px past its right edge, so phones frame the sun and the group
+          and every width up to 1023px stays covered; desktop shows the whole panorama. */}
+      <LaunchScene
+        progress={scrollYProgress}
+        reduce={reduce}
+        className="pointer-events-none absolute bottom-0 -right-[100px] h-full w-[992px] max-w-none sm:w-[1280px] lg:right-0 lg:w-full"
+      />
+      {/* Light wash so the copy reads over the sky (navy text stays above 9:1) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(248,252,255,0.98)_0%,rgba(248,252,255,0.96)_48%,rgba(248,252,255,0)_78%)] lg:bg-[radial-gradient(72%_110%_at_0%_50%,rgba(248,252,255,0.9)_0%,rgba(248,252,255,0.82)_52%,rgba(248,252,255,0)_82%)]"
+      />
+
+      <div className="relative isolate flex flex-col justify-center px-5 pt-14 pb-[230px] sm:px-10 sm:pb-[290px] lg:absolute lg:inset-y-0 lg:left-0 lg:w-[56%] lg:py-10 lg:pl-[clamp(2.5rem,5.5vw,6rem)] lg:pr-0">
+        <Reveal className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <h2 id="launch-day-title" className="font-display uppercase text-[#0B1A33]">
+            <span className="block text-[1rem] sm:text-[1.3rem] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] font-medium tracking-[0.14em] leading-tight">
+              Take your idea to
+            </span>
+            <span className="block mt-1 text-[2.9rem] sm:text-[4.25rem] lg:text-[clamp(3.6rem,6vw,5.75rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+              Launch{' '}
+              <span className="relative text-[#0596D9]">
+                {/* Glow under the sky-blue word keeps it above 3:1 wherever the scene shows through (sits beneath all copy: -z-10 in the isolated copy block) */}
+                <span aria-hidden className="absolute -inset-x-[60%] -inset-y-[50%] -z-10 bg-[radial-gradient(closest-side,rgba(248,252,255,0.97)_58%,rgba(248,252,255,0)_100%)]" />
+                day
+              </span>
+            </span>
+          </h2>
+
+          <div className="mt-7 lg:mt-8 grid w-full max-w-[420px] grid-cols-2 gap-y-6 sm:w-auto sm:max-w-none sm:grid-cols-[repeat(4,auto)] lg:-ml-5">
+            {stats.map((s, i) => (
+              <div key={s.top} className={`border-[#0B1A33]/15 ${i % 2 === 0 ? 'border-r' : ''} ${i < 3 ? 'sm:border-r' : 'sm:border-r-0'}`}>
+                <StatBox {...s} />
+              </div>
+            ))}
           </div>
-        </div>
-      </Reveal>
-    </div>
-  </section>
-);
+
+          <button
+            type="button"
+            onClick={onSeeProcess}
+            className="group mt-8 inline-flex items-center gap-4 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0596D9]"
+          >
+            <span className="relative w-[60px] h-[60px] shrink-0">
+              <span aria-hidden className="absolute inset-0 rounded-full bg-[#0EA5E9]/40 motion-safe:animate-ping [animation-duration:2.4s]" />
+              <span className="absolute inset-0 grid place-items-center rounded-full bg-[#027DBC] text-white shadow-[0_14px_30px_-12px_rgba(2,125,188,0.85)] ring-[6px] ring-white/60 transition group-hover:bg-[#0369A1] group-active:scale-[0.97]">
+                <ArrowRight aria-hidden className="w-6 h-6 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </span>
+            <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0B1A33]">See how we work</span>
+          </button>
+        </Reveal>
+      </div>
+    </section>
+  );
+};

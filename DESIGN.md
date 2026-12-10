@@ -70,5 +70,6 @@ Light, editorial, airy, in the spirit of dheecodinglab.com but in sky blue. Whit
   - A logo/tech marquee may loop, but it must pause on hover and stop under reduced motion.
   - Press feedback: `active:scale-[0.97]`.
   - The root `MotionConfig reducedMotion="user"` handles reduced motion; CSS loops use `motion-safe:`.
-  - Loops allowed only as Dhee uses them: the desktop motto bounce, the walker bob, the Internships nav ping. Nothing else loops.
+  - Loops allowed only as Dhee uses them: the desktop motto bounce, the walker bob, the Internships nav ping, small in-scene life in the hero (ponytail sway, typing hands, steam, floating bubbles), the launch-day panorama (rays, birds, window and water twinkles, pulsing arrow ring) and the closing banner's rising particles. Panorama and particle loops run only while on screen; all loops stop under reduced motion. Nothing else loops.
+  - Launch-day panorama (after the hero, `StatsBand` + `LaunchScene`): sunrise city in three layers with a river, and a rooftop of six people seen from behind; scroll parallax per layer. Closing banner (`FinalCTA`): the same city style around a tall back-lit tower whose sun glow rises on view, with particles drifting up; its street band is the footer navy so the two meet cleanly. Both cities share `cityArt.ts`.
 - **Accessibility:** keep every `aria-*`, label, focus style and semantic element. Contrast ≥ 4.5:1 for text under 18px.
