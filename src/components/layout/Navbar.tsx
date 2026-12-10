@@ -86,12 +86,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               className={`transition-colors py-1 relative text-left cursor-pointer ${
                 currentPage === item.page
                   ? 'text-[#0596D9] font-semibold'
-                  : 'hover:text-[#0596D9]'
+                  : "hover:text-[#0596D9] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#0596D9] after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100"
               }`}
             >
               {item.label}
               {item.page === 'internships' && currentPage !== 'internships' && (
-                <span aria-hidden className="absolute -top-0.5 -right-2 w-1.5 h-1.5 rounded-full bg-[#0596D9]" />
+                <span aria-hidden className="absolute -top-0.5 -right-2 w-1.5 h-1.5">
+                  <span className="absolute inset-0 rounded-full bg-[#0EA5E9] motion-safe:animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]" />
+                  <span className="absolute inset-0 rounded-full bg-[#0596D9]" />
+                </span>
               )}
               {currentPage === item.page && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0596D9] rounded-full" />

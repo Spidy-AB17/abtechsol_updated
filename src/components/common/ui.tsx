@@ -1,7 +1,7 @@
 // Shared design kit for the light, sky-blue site style (see DESIGN.md).
 // Fill #027DBC keeps white button text above 4.5:1; #0596D9 is for large accents and icons, #0EA5E9 for decoration only.
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { animate, motion, useInView, useReducedMotion } from 'motion/react';
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ChevronLeft, ChevronRight, LucideIcon } from 'lucide-react';
 
 export const spring = { type: 'spring' as const, bounce: 0, duration: 0.5 };
@@ -12,13 +12,13 @@ export const ink = 'text-[#0B1A33]';
 export const body = 'text-slate-600';
 
 export const btnPrimary =
-  'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#027DBC] hover:bg-[#0369A1] text-white font-semibold shadow-[0_14px_30px_-12px_rgba(2,125,188,0.75)] active:scale-[0.97] transition cursor-pointer';
+  'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#027DBC] hover:bg-[#0369A1] text-white font-semibold shadow-[0_14px_30px_-12px_rgba(2,125,188,0.75)] hover:-translate-y-px hover:shadow-[0_18px_34px_-12px_rgba(2,125,188,0.85)] active:scale-[0.97] transition cursor-pointer';
 export const btnOutline =
-  'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-[#027DBC]/40 text-[#027DBC] font-semibold bg-white hover:bg-[#0596D9]/5 hover:border-[#027DBC] active:scale-[0.97] transition cursor-pointer';
+  'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-[#027DBC]/40 text-[#027DBC] font-semibold bg-white hover:bg-[#0596D9]/5 hover:border-[#027DBC] hover:-translate-y-px active:scale-[0.97] transition cursor-pointer';
 
 /** White card with a soft navy shadow; add `hoverLift` for interactive cards. */
 export const card = 'rounded-[24px] bg-white border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.2)]';
-export const hoverLift = 'transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(11,26,51,0.3)]';
+export const hoverLift = 'transition-[translate,box-shadow] duration-500 hover:-translate-y-3 hover:shadow-[0_30px_60px_-28px_rgba(11,26,51,0.35)]';
 
 /** Alternate section band (very light blue-grey) with hairline borders. */
 export const sectionAlt = 'bg-[#F4FAFE] border-y border-slate-100';
@@ -47,6 +47,28 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
     {children}
   </motion.div>
 );
+
+/**
+ * Scroll-linked section entrance (as on Dhee's home page): the section rises from 72px below,
+ * a touch smaller and faded, while its rounded top edge unclips. Settles to no clip at all.
+ */
+export const SheetRise: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.55'] });
+  const clipPath = useTransform(scrollYProgress, (p) =>
+    p >= 1 ? 'none' : `inset(${9 * (1 - p)}% 0px 0px round ${30 * (1 - p)}px ${30 * (1 - p)}px 0px 0px)`,
+  );
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [72, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.985, 1]);
+  if (reduce) return <div ref={ref}>{children}</div>;
+  return (
+    <motion.div ref={ref} style={{ clipPath, opacity, y, scale }}>
+      {children}
+    </motion.div>
+  );
+};
 
 /** `LEARN • BUILD • SHIP` widely tracked uppercase line with blue dots. */
 export const Eyebrow: React.FC<{ words: string[]; className?: string; center?: boolean }> = ({ words, className = '', center }) => (
@@ -278,7 +300,7 @@ export const Carousel: React.FC<{ label: string; children: React.ReactNode; item
         aria-label={label}
         tabIndex={0}
         onScroll={measure}
-        className="flex gap-5 overflow-x-auto snap-x snap-mandatory pt-2 pb-6 -mb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0596D9] rounded-[24px]"
+        className="flex gap-5 overflow-x-auto snap-x snap-mandatory pt-4 -mt-2 pb-6 -mb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0596D9] rounded-[24px]"
       >
         {React.Children.map(children, (child) => (
           <div className={`snap-start shrink-0 ${itemClassName}`}>{child}</div>

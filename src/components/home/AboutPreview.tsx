@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { PageId } from '../../types';
 import { ArrowRight, CheckCircle2, Shield, Target, Award } from 'lucide-react';
-import { body, btnOutline, btnPrimary, card, DisplayTitle, Eyebrow, IconCircle, IconLabel, ink, Reveal, sectionAlt, spring } from '../common/ui';
+import { body, btnOutline, btnPrimary, card, hoverLift, DisplayTitle, Eyebrow, IconCircle, IconLabel, ink, Reveal, sectionAlt, spring } from '../common/ui';
 
 interface AboutPreviewProps {
   onNavigate: (page: PageId) => void;
@@ -58,7 +58,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({ onNavigate }) => {
             {/* Differentiator Pillars */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {values.map((v) => (
-                <div key={v.top} className={`${card} p-5`}>
+                <div key={v.top} className={`${card} ${hoverLift} p-5`}>
                   <IconLabel icon={v.icon} top={v.top} bottom={v.bottom} />
                   <p className={`mt-3 text-[14px] leading-relaxed ${body}`}>{v.desc}</p>
                 </div>

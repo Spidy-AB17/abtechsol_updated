@@ -63,9 +63,12 @@ Light, editorial, airy, in the spirit of dheecodinglab.com but in sky blue. Whit
 - **Motion (Dhee-like, but our own):**
   - Wrap section headings and cards in `Reveal` (spring, no bounce, once). Stagger card grids with `delay={i * 0.06}`.
   - Built into the kit, free to use: `BraceTitle` braces slide in, `LinedTitle` hairlines grow, `StatBox`/`CountUp` numbers count up, `Skyline` buildings rise.
-  - Hover: cards lift (`hoverLift`), icon tiles may scale 1.05 or rotate a few degrees. Keep it subtle.
+  - Home sections (everything after the hero) sit in `SheetRise`: scroll-linked, each rises 72px, unfades from 0.55 and opens a rounded 9% top clip, as on Dhee. Plain `div` under reduced motion.
+  - Hover: cards lift 12px over 500ms (`hoverLift`, Dhee's timing); buttons lift 1px; desktop nav links grow an underline.
+  - Hero journey: walker, progress line and sun share a 900ms `cubic-bezier(.22,.8,.3,1)`; the walker bobs; the stage tag slides in from the right edge; the step icon pops in.
+  - Closing banner: headline lines slide up out of a mask, sky words glow, the sun rises behind the skyline.
   - A logo/tech marquee may loop, but it must pause on hover and stop under reduced motion.
   - Press feedback: `active:scale-[0.97]`.
-  - The root `MotionConfig reducedMotion="user"` handles reduced motion.
-  - No looping decorative animation.
+  - The root `MotionConfig reducedMotion="user"` handles reduced motion; CSS loops use `motion-safe:`.
+  - Loops allowed only as Dhee uses them: the desktop motto bounce, the walker bob, the Internships nav ping. Nothing else loops.
 - **Accessibility:** keep every `aria-*`, label, focus style and semantic element. Contrast ≥ 4.5:1 for text under 18px.

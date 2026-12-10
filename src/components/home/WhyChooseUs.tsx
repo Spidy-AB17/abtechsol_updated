@@ -10,7 +10,7 @@ import {
   LifeBuoy,
   Users,
 } from 'lucide-react';
-import { AccentDash, body, card, IconCircle, IconLabel, ink, Reveal, Skyline } from '../common/ui';
+import { AccentDash, body, card, hoverLift, IconCircle, IconLabel, ink, Reveal, Skyline } from '../common/ui';
 
 const differentiators = [
   {
@@ -77,7 +77,7 @@ export const WhyChooseUs: React.FC = () => {
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {differentiators.map((diff, index) => (
             <Reveal key={diff.title} delay={index * 0.06} className="h-full">
-              <div className={`h-full p-7 ${card}`}>
+              <div className={`h-full p-7 ${card} ${hoverLift}`}>
                 <div className="flex items-start justify-between gap-4">
                   <IconCircle icon={diff.icon} size="md" />
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">

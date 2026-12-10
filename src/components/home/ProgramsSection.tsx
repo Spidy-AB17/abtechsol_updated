@@ -29,7 +29,7 @@ export const ProgramsSection: React.FC<{ onExplore: (id: InternshipProgramId) =>
             return (
               <article
                 key={p.id}
-                className="h-full flex flex-col rounded-[22px] bg-white border border-slate-200/80 p-6 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.22)] hover:shadow-[0_24px_50px_-24px_rgba(11,26,51,0.3)] hover:-translate-y-1 transition-[transform,box-shadow] duration-300"
+                className="h-full flex flex-col rounded-[22px] bg-white border border-slate-200/80 p-6 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.22)] hover:shadow-[0_30px_60px_-28px_rgba(11,26,51,0.35)] hover:-translate-y-3 transition-[translate,box-shadow] duration-500"
               >
                 <div className="flex items-start gap-4">
                   <span

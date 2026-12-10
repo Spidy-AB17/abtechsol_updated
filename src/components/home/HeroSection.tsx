@@ -36,6 +36,9 @@ const journey: { icon: LucideIcon; label: string; text: string }[] = [
   { icon: TrendingUp, label: 'Grow', text: 'New features and scale as your business, or your career, grows.' },
 ];
 
+/** Dhee's journey timing: walker, progress line and sun all travel on the same 900ms curve. */
+const journeyEase = { duration: 0.9, ease: [0.22, 0.8, 0.3, 1] as const };
+
 /** Small walking figure that travels along the journey bar. */
 const Walker = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -48,9 +51,19 @@ const Walker = () => (
 const JourneyScene: React.FC<{ index: number }> = ({ index }) => {
   const step = journey[index];
   const Icon = step.icon;
+  const reduce = useReducedMotion();
+  const t = index / (journey.length - 1);
   return (
     <div className="relative h-[340px] sm:h-[420px] lg:h-[470px] rounded-[32px] overflow-hidden border border-[#BAE6FD]/70 bg-gradient-to-b from-[#E0F2FE] via-[#F0F9FF] to-white">
       <div aria-hidden className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.28),transparent)]" />
+      {/* A sun that arcs across the sky as the journey moves from Idea to Grow */}
+      <motion.div
+        aria-hidden
+        className="absolute w-36 h-36 -ml-18 -mt-18 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,1),rgba(186,230,253,0.65)_55%,transparent)]"
+        initial={false}
+        animate={{ left: `${10 + t * 80}%`, top: `${46 - Math.sin(Math.PI * t) * 30}%` }}
+        transition={reduce ? { duration: 0 } : journeyEase}
+      />
       <Skyline className="absolute inset-x-0 bottom-0 w-full h-[62%] text-[#7DD3FC]" fillClassName="fill-[#F7FCFF]" />
 
       {/* Ribbon with the current step, like a stage marker */}
@@ -58,10 +71,10 @@ const JourneyScene: React.FC<{ index: number }> = ({ index }) => {
         <AnimatePresence mode="wait">
           <motion.span
             key={step.label}
-            initial={{ opacity: 0, x: 16 }}
+            initial={{ opacity: 0, x: '115%' }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 16 }}
-            transition={spring}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex items-center gap-2 pl-6 pr-5 h-10 text-[13px] font-semibold text-white bg-[#027DBC] [clip-path:polygon(14px_0,100%_0,100%_100%,14px_100%,0_50%)]"
           >
             {step.label}
@@ -80,9 +93,14 @@ const JourneyScene: React.FC<{ index: number }> = ({ index }) => {
             className="w-full max-w-[400px] rounded-[24px] bg-white/90 backdrop-blur-md border border-white p-6 sm:p-7 shadow-[0_30px_60px_-30px_rgba(11,26,51,0.45)]"
           >
             <div className="flex items-center gap-4">
-              <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0EA5E9] to-[#027DBC] text-white flex items-center justify-center shadow-[0_14px_26px_-12px_rgba(2,125,188,0.8)]">
+              <motion.span
+                initial={{ scale: 0.35, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', bounce: 0.3, duration: 0.6, delay: 0.1 }}
+                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0EA5E9] to-[#027DBC] text-white flex items-center justify-center shadow-[0_14px_26px_-12px_rgba(2,125,188,0.8)]"
+              >
                 <Icon className="w-7 h-7" />
-              </span>
+              </motion.span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
                   Step {String(index + 1).padStart(2, '0')} of {String(journey.length).padStart(2, '0')}
@@ -117,10 +135,10 @@ const JourneyBar: React.FC<{ index: number; onSelect: (i: number) => void }> = (
       <span aria-hidden className="absolute left-[calc(100%/18+16px)] right-[calc(100%/18+16px)] top-[61px] h-[2px] bg-[#E0F2FE]" />
       <motion.span
         aria-hidden
-        className="absolute left-[calc(100%/18+16px)] right-[calc(100%/18+16px)] top-[61px] h-[2px] bg-[#0EA5E9] origin-left"
+        className="absolute left-[calc(100%/18+16px)] right-[calc(100%/18+16px)] top-[61px] h-[2px] bg-[#0EA5E9] origin-left shadow-[0_0_10px_rgba(56,189,248,0.9)]"
         initial={false}
         animate={{ scaleX: index / (journey.length - 1) }}
-        transition={spring}
+        transition={journeyEase}
       />
       {journey.map(({ icon: Icon, label }, i) => {
         const active = i === index;
@@ -134,23 +152,25 @@ const JourneyBar: React.FC<{ index: number; onSelect: (i: number) => void }> = (
               className="group flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-none"
             >
               <span
-                className={`relative w-9 h-9 rounded-full flex items-center justify-center border transition-colors duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#0596D9] group-focus-visible:ring-offset-2 ${
+                className={`relative w-9 h-9 rounded-full flex items-center justify-center border transition-[color,background-color,border-color,translate,box-shadow] duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#0596D9] group-focus-visible:ring-offset-2 ${
                   active
                     ? 'border-transparent text-white'
                     : done
-                      ? 'border-[#0596D9] bg-[#F0F9FF] text-[#0596D9]'
-                      : 'border-slate-300 bg-white text-slate-500 group-hover:border-[#0596D9] group-hover:text-[#0596D9]'
+                      ? 'border-[#0596D9] bg-[#F0F9FF] text-[#0596D9] shadow-[0_7px_18px_rgba(19,34,64,0.1)] group-hover:-translate-y-0.5'
+                      : 'border-slate-200 bg-white text-slate-500 shadow-[0_7px_18px_rgba(19,34,64,0.1)] group-hover:-translate-y-0.5 group-hover:shadow-[0_9px_22px_rgba(19,34,64,0.16)] group-hover:border-[#0596D9] group-hover:text-[#0596D9]'
                 }`}
               >
-                {active && <motion.span layoutId="journey-dot" transition={spring} className="absolute -inset-1 rounded-full bg-[#027DBC] shadow-[0_8px_18px_-8px_rgba(2,125,188,0.9)]" />}
+                {active && <motion.span layoutId="journey-dot" transition={spring} className="absolute -inset-1 rounded-full bg-[#027DBC] shadow-[0_0_0_5px_rgba(14,165,233,0.16),0_8px_18px_-8px_rgba(2,125,188,0.9)]" />}
                 {active && (
                   <motion.span
                     layoutId="journey-walker"
                     aria-hidden
-                    transition={{ ...spring, duration: 0.7 }}
+                    transition={journeyEase}
                     className="absolute -top-8 left-1/2 -ml-2.5 text-[#0596D9]"
                   >
-                    <Walker />
+                    <span className="block motion-safe:animate-[walker-bob_.65s_ease-in-out_infinite_alternate]">
+                      <Walker />
+                    </span>
                   </motion.span>
                 )}
                 <Icon className="relative w-4 h-4" />

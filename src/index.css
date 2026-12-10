@@ -62,3 +62,8 @@
 .glow-accent {
   box-shadow: 0 0 32px -8px rgba(56,189,248, 0.35);
 }
+
+/* The journey walker bobs as it walks (Dhee-style); off under reduced motion via motion-safe: */
+@keyframes walker-bob {
+  to { transform: translateY(-2px) rotate(1deg); }
+}

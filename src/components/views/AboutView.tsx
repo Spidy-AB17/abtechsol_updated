@@ -350,7 +350,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onStartProject }) => {
               { name: 'Digital mark / app icon', logo: <Logo variant="symbol" size="lg" /> },
             ].map((l, i) => (
               <Reveal key={l.name} delay={i * 0.06} className="h-full">
-                <div className={`h-full p-6 min-h-[180px] flex flex-col items-center justify-center text-center ${card}`}>
+                <div className={`h-full p-6 min-h-[180px] flex flex-col items-center justify-center text-center ${card} ${hoverLift}`}>
                   <span className={`${label} mb-5`}>{l.name}</span>
                   {l.logo}
                 </div>

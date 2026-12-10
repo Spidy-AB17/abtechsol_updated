@@ -52,6 +52,7 @@ import { ProjectEstimatorModal } from './components/modals/ProjectEstimatorModal
 
 // Common
 import { WhatsAppButton } from './components/common/WhatsAppButton';
+import { SheetRise } from './components/common/ui';
 import { WelcomePopup } from './components/common/WelcomePopup';
 import { ScrollProgress } from './components/common/ScrollProgress';
 
@@ -407,34 +408,66 @@ export default function App() {
               onNavigate={handleNavigate}
               onOpenEstimator={() => setIsEstimatorOpen(true)}
             />
-            <StatsBand onSeeProcess={() => handleNavigate('process')} />
-            <AboutPreview onNavigate={handleNavigate} />
-            <ServicesSection
-              onSelectService={handleOpenService}
-              onStartProject={handleStartProjectWithService}
-            />
-            <ProgramsSection
-              onExplore={(id) => {
-                setExploreProgram(id);
-                handleNavigate('internships');
-              }}
-            />
-            <SolutionsSection onStartProject={handleStartProjectWithService} />
-            <FeaturedProjects
-              onSelectProject={(proj) => setSelectedProject(proj)}
-              onNavigateProjects={() => handleNavigate('projects')}
-            />
-            <WhyChooseUs />
-            <ProcessSection
-              onStartProject={() => handleNavigate('contact')}
-            />
-            <TechStackSection compact />
-            <IndustriesSection />
-            <FAQSection />
-            <FinalCTA
-              onStartProject={() => handleNavigate('contact')}
-              onOpenEstimator={() => setIsEstimatorOpen(true)}
-            />
+            {/* Motto band, bouncing gently (desktop only, off under reduced motion) */}
+            <SheetRise>
+              <section aria-label="Our motto" className="hidden lg:flex min-h-24 items-center justify-center bg-white px-5 py-5 text-center">
+                <p className="motion-safe:animate-bounce text-[clamp(28px,3.5vw,48px)] leading-tight font-semibold uppercase tracking-[2px] [word-spacing:0.18em] text-[#0596D9]">
+                  Imagine Engineer Deliver
+                </p>
+              </section>
+            </SheetRise>
+            <SheetRise>
+              <StatsBand onSeeProcess={() => handleNavigate('process')} />
+            </SheetRise>
+            <SheetRise>
+              <AboutPreview onNavigate={handleNavigate} />
+            </SheetRise>
+            <SheetRise>
+              <ServicesSection
+                onSelectService={handleOpenService}
+                onStartProject={handleStartProjectWithService}
+              />
+            </SheetRise>
+            <SheetRise>
+              <ProgramsSection
+                onExplore={(id) => {
+                  setExploreProgram(id);
+                  handleNavigate('internships');
+                }}
+              />
+            </SheetRise>
+            <SheetRise>
+              <SolutionsSection onStartProject={handleStartProjectWithService} />
+            </SheetRise>
+            <SheetRise>
+              <FeaturedProjects
+                onSelectProject={(proj) => setSelectedProject(proj)}
+                onNavigateProjects={() => handleNavigate('projects')}
+              />
+            </SheetRise>
+            <SheetRise>
+              <WhyChooseUs />
+            </SheetRise>
+            <SheetRise>
+              <ProcessSection
+                onStartProject={() => handleNavigate('contact')}
+              />
+            </SheetRise>
+            <SheetRise>
+              <TechStackSection compact />
+            </SheetRise>
+            <SheetRise>
+              <IndustriesSection />
+            </SheetRise>
+            <SheetRise>
+              <FAQSection />
+            </SheetRise>
+            <SheetRise>
+              <FinalCTA
+                onStartProject={() => handleNavigate('contact')}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            </SheetRise>
           </>
         )}
 
