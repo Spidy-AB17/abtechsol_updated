@@ -1,20 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, Clock, Lock, Mail, MapPin, MessageSquare, Phone, Search } from 'lucide-react';
 import { Logo } from '../brand/Logo';
 import { PageId } from '../../types';
+import { servicesData } from '../../data/servicesData';
 import { SEOGuideModal } from '../common/SEOGuideModal';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  MessageSquare, 
-  ArrowRight, 
-  CheckCircle2, 
-  Lock,
-  Layers,
-  ExternalLink,
-  Search,
-  Globe
-} from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageId, targetId?: string) => void;
@@ -22,323 +11,181 @@ interface FooterProps {
   onOpenEstimator: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  onNavigate,
-  onOpenService,
-  onOpenEstimator,
-}) => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
-  const [isSEOModalOpen, setIsSEOModalOpen] = useState(false);
+const quickLinks: { page: PageId; label: string }[] = [
+  { page: 'about', label: 'About Us' },
+  { page: 'projects', label: 'Projects' },
+  { page: 'solutions', label: 'Solutions' },
+  { page: 'process', label: 'Our Process' },
+  { page: 'internships', label: 'Internships' },
+  { page: 'student', label: 'Student Portal' },
+  { page: 'careers', label: 'Careers' },
+  { page: 'pricing', label: 'Pricing' },
+  { page: 'blog', label: 'Blog' },
+  { page: 'contact', label: 'Contact' },
+];
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail && newsletterEmail.includes('@')) {
-      setNewsletterSubscribed(true);
-      setTimeout(() => {
-        setNewsletterEmail('');
-      }, 3000);
-    }
+const Heading: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h2 className="text-sm font-extrabold uppercase tracking-[0.04em] text-[#38BDF8]">{children}</h2>
+);
+
+const link = 'text-left text-slate-300 hover:text-white transition-colors cursor-pointer';
+
+/** Dark navy footer with sky headings and an outlined wordmark, used on every page. */
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenService, onOpenEstimator }) => {
+  const [isSEOModalOpen, setIsSEOModalOpen] = useState(false);
+  const markRef = useRef<HTMLDivElement>(null);
+
+  // The outlined wordmark lights up sky blue around the pointer (CSS variables, no re-render).
+  const trackPointer = (e: React.PointerEvent) => {
+    const el = markRef.current;
+    if (!el || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  const resetPointer = () => {
+    markRef.current?.style.setProperty('--mx', '-999px');
+    markRef.current?.style.setProperty('--my', '-999px');
   };
 
-  const handleLink = (page: PageId) => {
+  const go = (page: PageId) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-slate-50 dark:bg-[#07121F] text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 relative z-10 transition-colors">
-      {/* Upper Pre-footer Banner */}
-      <div className="border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#0B1B2B]/60 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <span className="text-xs uppercase tracking-widest text-[#0A84FF] dark:text-[#00E5FF] font-mono block mb-1 font-semibold">
-              Technology Partnership
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white">
-              Ready to engineer your next digital solution?
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-              From responsive websites and enterprise apps to practical AI systems, we transform ideas into resilient software.
+    <footer className="relative isolate overflow-hidden bg-[#07111F] text-slate-300" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+          <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/10">
+            <Logo variant="full" size="md" theme="dark" onClick={() => go('home')} />
+            <p className="mt-5 text-[15px] leading-relaxed text-slate-300 max-w-sm">
+              Custom websites, web apps and software for growing businesses, and mentor-led internships for the next generation of engineers.
             </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={onOpenEstimator}
-              className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-[#0A84FF] text-slate-800 dark:text-white text-xs font-semibold transition-all hover:bg-slate-100 dark:hover:bg-slate-800/50 cursor-pointer shadow-xs"
-            >
-              Estimate Project
-            </button>
-            <button
-              onClick={() => handleLink('contact')}
-              className="px-5 py-2.5 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
-            >
-              <span>Start a Project</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
-            <Logo variant="full" size="md" theme="adaptive" onClick={() => handleLink('home')} />
-            
-            <p className="text-sm text-slate-700 dark:text-slate-400 mt-4 leading-relaxed max-w-sm font-medium">
-              "Your Vision. Our Technology. Real Solutions."
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed max-w-sm">
-              AB TechSol builds modern websites, applications, custom software, and AI-powered solutions that help businesses operate smarter and grow faster.
-            </p>
-
-            {/* Direct Contact Details */}
-            <div className="mt-6 space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#0A84FF] shrink-0" />
-                <a href="mailto:abtechsol660@gmail.com" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  abtechsol660@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#00B4D8] dark:text-[#00E5FF] shrink-0" />
-                <a href="tel:+918861375377" className="hover:text-slate-900 dark:hover:text-white transition-colors font-mono">
-                  +91 8861375377
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0A84FF] shrink-0" />
-                <span>Hassan, Karnataka, India</span>
-              </div>
-              <div className="flex items-center gap-2.5 pt-1">
-                <MessageSquare className="w-4 h-4 text-emerald-500 shrink-0" />
-                <a
-                  href="https://wa.me/918861375377?text=Hello%20AB%20TechSol,%20I'd%20like%20to%20discuss%20a%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 font-medium"
-                >
-                  <span>WhatsApp: 8861375377</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                onClick={() => go('contact')}
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#027DBC] hover:bg-[#0369A1] text-white text-[13px] font-semibold uppercase tracking-[0.04em] active:scale-[0.97] transition cursor-pointer"
+              >
+                Start a Project <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                onClick={onOpenEstimator}
+                className="inline-flex items-center h-11 px-5 rounded-full border border-white/20 hover:border-[#38BDF8] text-[13px] font-semibold text-white active:scale-[0.97] transition cursor-pointer"
+              >
+                Estimate Project
+              </button>
             </div>
           </div>
 
-          {/* Column: Services */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
-              Services
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                <button
-                  onClick={() => onOpenService('web-development')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  Website Development
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onOpenService('web-application-development')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  Web Applications
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onOpenService('mobile-app-development')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  Mobile Applications
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onOpenService('custom-software-development')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  Custom Software & ERP
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onOpenService('ai-machine-learning')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  AI & Machine Learning
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onOpenService('cloud-deployment')}
-                  className="hover:text-[#0A84FF] dark:hover:text-white transition-colors text-left"
-                >
-                  Cloud & Deployment
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column: Company & Solutions */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
-              Company
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                <button onClick={() => handleLink('about')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  About AB TechSol
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('projects')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Projects & Case Studies
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('solutions')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Industry Solutions
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('process')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Development Process
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('internships')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Internship Programs
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('student')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Student Portal
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('careers')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Careers & Culture
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleLink('pricing')} className="hover:text-[#0A84FF] dark:hover:text-white transition-colors">
-                  Pricing & Packages
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column: Resources & Newsletter */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-white font-bold mb-4">
-              Insights & Updates
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
-              Subscribe to our engineering newsletter for occasional architecture blueprints and practical tech insights.
-            </p>
-            {newsletterSubscribed ? (
-              <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Thank you. You're subscribed to technical updates.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-                <div className="relative">
-                  <input
-                    type="email"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your work email"
-                    required
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#0A84FF] shadow-xs"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe to newsletter"
-                    className="absolute right-1 top-1 bottom-1 px-2.5 bg-[#0A84FF] hover:bg-[#0070E0] rounded text-white text-xs font-medium transition-colors"
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-10">
+            <div>
+              <Heading>Get in touch</Heading>
+              <ul className="mt-5 space-y-4 text-sm">
+                <li className="flex gap-3">
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#38BDF8]" />
+                  <span>Hassan, Karnataka, India</span>
+                </li>
+                <li className="flex gap-3">
+                  <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[#38BDF8]" />
+                  <a href="tel:+918861375377" className={link}>
+                    +91 88613 75377
+                  </a>
+                </li>
+                <li className="flex gap-3">
+                  <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[#38BDF8]" />
+                  <a href="mailto:abtechsol660@gmail.com" className={`${link} break-all`}>
+                    abtechsol660@gmail.com
+                  </a>
+                </li>
+                <li className="flex gap-3">
+                  <MessageSquare className="w-4 h-4 mt-0.5 shrink-0 text-emerald-400" />
+                  <a
+                    href="https://wa.me/918861375377?text=Hello%20AB%20TechSol,%20I'd%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={link}
                   >
-                    Join
-                  </button>
-                </div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-500 block">
-                  Zero spam. Unsubscribe anytime.
-                </span>
-              </form>
-            )}
-
-            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80">
-              <span className="text-xs uppercase font-mono text-slate-500 dark:text-slate-400 block mb-2 font-semibold">Connect</span>
-              <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#0A84FF] transition-colors"
-                >
-                  LinkedIn
-                </a>
-                <span>&middot;</span>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#0A84FF] transition-colors"
-                >
-                  GitHub
-                </a>
-              </div>
+                    Chat on WhatsApp
+                  </a>
+                </li>
+                <li className="flex gap-3">
+                  <Clock className="w-4 h-4 mt-0.5 shrink-0 text-[#38BDF8]" />
+                  <span>Replies within one business day</span>
+                </li>
+              </ul>
             </div>
-          </div>
-        </div>
 
-        {/* Bottom Bar: Copyright, Legal & Internal Management Demo Link */}
-        <div className="mt-14 pt-8 border-t border-slate-200 dark:border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-2">
-            <span>&copy; {new Date().getFullYear()} AB TechSol. All rights reserved.</span>
-            <span>&middot;</span>
-            <span className="text-slate-600 dark:text-slate-400 font-medium">"Your Vision. Our Technology. Real Solutions."</span>
-          </div>
+            <div>
+              <Heading>Services</Heading>
+              <ul className="mt-5 space-y-3 text-sm">
+                {servicesData.slice(0, 7).map((s) => (
+                  <li key={s.id}>
+                    <button onClick={() => onOpenService(s.id)} className={link}>
+                      {s.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <button onClick={() => handleLink('privacy')} className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">
-              Privacy Policy
-            </button>
-            <button onClick={() => handleLink('terms')} className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">
-              Terms & Conditions
-            </button>
-            <button onClick={() => handleLink('cookies')} className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">
-              Cookie Policy
-            </button>
-
-            {/* Google Search & SEO Guide Button */}
-            <button
-              onClick={() => setIsSEOModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#0A84FF] dark:hover:text-[#00E5FF] hover:border-[#0A84FF] transition-colors shadow-xs cursor-pointer"
-              title="Google Search Console, Keywords & Ranking Setup"
-            >
-              <Search className="w-3.5 h-3.5 text-[#0A84FF] dark:text-[#00E5FF]" />
-              <span>Google Search &amp; SEO</span>
-            </button>
-
-            {/* Admin Hub & Database Management Link */}
-            <button
-              onClick={() => handleLink('admin')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#0A84FF] dark:hover:text-white hover:border-[#0A84FF] transition-colors shadow-xs"
-              title="Admin Control Panel & Supabase CRM"
-            >
-              <Layers className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Admin Hub & Leads (Supabase)</span>
-            </button>
+            <div>
+              <Heading>Quick links</Heading>
+              <ul className="mt-5 grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-3 text-sm">
+                {quickLinks.map((l) => (
+                  <li key={l.page}>
+                    <button onClick={() => go(l.page)} className={link}>
+                      {l.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Interactive Google Search & SEO Guide Modal */}
+      <div
+        ref={markRef}
+        aria-hidden
+        style={
+          {
+            '--mx': '-999px',
+            '--my': '-999px',
+            backgroundImage: 'radial-gradient(240px circle at var(--mx) var(--my), rgba(56,189,248,0.95), rgba(14,165,233,0.35) 45%, transparent 72%)',
+          } as React.CSSProperties
+        }
+        className="pointer-events-none select-none text-center font-display font-extrabold uppercase leading-[0.8] tracking-[-0.02em] text-[17vw] lg:text-[190px] text-transparent bg-clip-text [-webkit-background-clip:text] [-webkit-text-stroke:1px_rgba(125,211,252,0.28)] -mb-[0.12em]"
+      >
+        AB TechSol
+      </div>
+
+      <div className="relative border-t border-white/10 bg-[#07111F]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <span>&copy; {new Date().getFullYear()} AB TechSol. All rights reserved.</span>
+            <button onClick={() => go('privacy')} className="hover:text-white transition-colors cursor-pointer">
+              Privacy
+            </button>
+            <button onClick={() => go('terms')} className="hover:text-white transition-colors cursor-pointer">
+              Terms
+            </button>
+            <button onClick={() => go('cookies')} className="hover:text-white transition-colors cursor-pointer">
+              Cookies
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <button onClick={() => setIsSEOModalOpen(true)} className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+              <Search className="w-3.5 h-3.5" /> Google Search &amp; SEO
+            </button>
+            <button onClick={() => go('admin')} className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+              <Lock className="w-3.5 h-3.5" /> Admin
+            </button>
+            <span className="italic font-semibold text-[#38BDF8]">Building future-ready software</span>
+          </div>
+        </div>
+      </div>
+
       <SEOGuideModal isOpen={isSEOModalOpen} onClose={() => setIsSEOModalOpen(false)} />
     </footer>
   );

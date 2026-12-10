@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowLeft, Home, Compass } from 'lucide-react';
+import { Home } from 'lucide-react';
+import { btnPrimary, DisplayTitle, DotGrid, Eyebrow, Reveal, Skyline } from '../common/ui';
 
 interface NotFoundViewProps {
   onGoHome: () => void;
@@ -7,32 +8,33 @@ interface NotFoundViewProps {
 
 export const NotFoundView: React.FC<NotFoundViewProps> = ({ onGoHome }) => {
   return (
-    <div className="pt-36 pb-32 bg-white dark:bg-[#07121F] text-slate-900 dark:text-white transition-colors flex items-center justify-center min-h-[70vh]">
-      <div className="max-w-md mx-auto px-4 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-[#0A84FF]/10 text-[#0A84FF] mx-auto flex items-center justify-center mb-6">
-          <Compass className="w-8 h-8" />
-        </div>
-
-        <span className="text-xs font-mono font-bold text-[#0A84FF] uppercase tracking-wider block mb-2">
-          404 &mdash; Page Not Found
-        </span>
-
-        <h1 className="text-3xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white mb-3">
-          Looks like this page took a wrong turn.
-        </h1>
-
-        <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-          The link you navigated to might be decommissioned or moved. Let's return to the main technology solutions portal.
-        </p>
-
-        <button
-          onClick={onGoHome}
-          className="px-6 py-3 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold shadow transition-all inline-flex items-center gap-2 cursor-pointer"
-        >
-          <Home className="w-4 h-4" />
-          <span>Back to Home</span>
-        </button>
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F7FCFF] to-[#EAF6FD] text-slate-900 min-h-[80vh] flex flex-col">
+      <DotGrid className="[mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_60%)]" />
+      <div className="relative z-10 flex-1 max-w-2xl mx-auto px-4 sm:px-6 pt-28 lg:pt-36 text-center">
+        <Reveal>
+          <Eyebrow words={['Error 404', 'Page not found']} center />
+        </Reveal>
+        <Reveal delay={0.05}>
+          <DisplayTitle as="h1" accent="wrong turn." className="mt-6 text-[2.6rem] sm:text-[3.6rem] lg:text-[4.2rem]">
+            This page took
+            <br />a
+          </DisplayTitle>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-6 text-[1.05rem] sm:text-lg text-slate-600 leading-relaxed">
+            The link may be old, or the page has moved. Head back home and we&apos;ll get you to the right place.
+          </p>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <button type="button" onClick={onGoHome} className={`${btnPrimary} mt-9`}>
+            <Home className="w-4 h-4" /> Back to home
+          </button>
+        </Reveal>
       </div>
-    </div>
+      <div aria-hidden className="relative mt-12 h-[200px] sm:h-[260px]">
+        <div className="absolute left-1/2 bottom-8 -translate-x-1/2 w-[640px] h-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(14,165,233,0.22),transparent)]" />
+        <Skyline className="absolute inset-x-0 bottom-0 w-full h-full text-[#7DD3FC]" fillClassName="fill-[#F2FAFF]" />
+      </div>
+    </section>
   );
 };

@@ -1,151 +1,183 @@
 import React from 'react';
 import { pricingData } from '../../data/pricingData';
-import { 
-  Check, 
-  Clock, 
-  ShieldCheck, 
-  RotateCcw, 
-  ArrowRight, 
-  Calculator, 
-  AlertCircle 
-} from 'lucide-react';
+import { ArrowRight, Calculator, Check, Code2, FileText, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  AccentDash,
+  BraceTitle,
+  btnOutline,
+  btnPrimary,
+  card,
+  DisplayTitle,
+  DotGrid,
+  Eyebrow,
+  Hi,
+  hoverLift,
+  IconLabel,
+  ink,
+  Reveal,
+  Sep,
+  Skyline,
+  tintPanel,
+} from '../common/ui';
 
 interface PricingViewProps {
   onSelectPackage: (packageName: string) => void;
   onOpenEstimator: () => void;
 }
 
-export const PricingView: React.FC<PricingViewProps> = ({
-  onSelectPackage,
-  onOpenEstimator,
-}) => {
+const label = 'text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500';
+
+export const PricingView: React.FC<PricingViewProps> = ({ onSelectPackage, onOpenEstimator }) => {
+  const scrollToPackages = () => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' });
+
   return (
-    <div className="pt-28 pb-24 bg-white dark:bg-[#07121F] text-slate-900 dark:text-white transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs uppercase tracking-widest text-[#0A84FF] font-mono font-semibold block mb-2">
-            Investment & Scopes
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-            Transparent, Requirement-Driven Packages
-          </h1>
-          <p className="mt-4 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            We do not slap misleading arbitrary price tags onto complex custom software. We structure clear scopes with itemized deliverables, milestone schedules, and post-launch warranties.
-          </p>
-
-          <div className="mt-6 inline-flex items-center gap-2 p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-xs text-blue-900 dark:text-blue-300">
-            <AlertCircle className="w-4 h-4 shrink-0 text-[#0A84FF]" />
-            <span>
-              Every project receives a comprehensive, itemized quotation after an initial technical discovery call.
-            </span>
-          </div>
+    <div className="bg-white text-slate-900">
+      {/* ---------------------------------------------------------- hero */}
+      <section className="relative overflow-hidden pt-28 lg:pt-36 pb-16 lg:pb-20">
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(50% 60% at 50% 0%, rgba(5,150,217,0.12), transparent 70%)' }}
+        />
+        <DotGrid className="[mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_60%)]" />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Reveal>
+            <Eyebrow words={['Scope', 'Quote', 'Build', 'Support']} center />
+          </Reveal>
+          <Reveal delay={0.05}>
+            <DisplayTitle as="h1" accent="honest quotes." className="mt-6 text-[2.9rem] sm:text-[4rem] lg:text-[4.6rem]">
+              Clear scopes,
+            </DisplayTitle>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-6 text-[1.05rem] sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              We don't put arbitrary price tags on custom software. Every package comes with itemized deliverables, a milestone schedule and post-launch
+              support, and every project gets a written quote after a technical discovery call.
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
+              <button onClick={onOpenEstimator} className={btnPrimary}>
+                <Calculator className="w-4 h-4" /> Estimate my project
+              </button>
+              <button onClick={scrollToPackages} className={btnOutline}>
+                Compare packages
+              </button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+              <IconLabel icon={FileText} top="Itemized quote" bottom="after discovery" />
+              <IconLabel icon={Code2} top="Full source code" bottom="ownership" />
+              <IconLabel icon={ShieldCheck} top="Post-launch" bottom="support included" />
+            </div>
+          </Reveal>
         </div>
+      </section>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {pricingData.map((pkg) => {
-            return (
-              <div
-                key={pkg.id}
-                className={`relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl border transition-all duration-300 ${
-                  pkg.isPopular
-                    ? 'bg-[#F8FAFC] dark:bg-[#0B1B2B] border-[#0A84FF] shadow-xl ring-2 ring-[#0A84FF]/20'
-                    : 'bg-white dark:bg-[#081524] border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md'
-                }`}
-              >
-                {pkg.isPopular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-[#0A84FF] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
-                    Most Popular
-                  </div>
-                )}
+      {/* ---------------------------------------------------------- packages */}
+      <section id="packages" className="scroll-mt-24 pb-24 lg:pb-28 pt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle
+            lead="Our"
+            accent="Packages"
+            sub={
+              <>
+                {pricingData.length} packages
+                <Sep />
+                quote after a <Hi>discovery call</Hi>
+                <Sep />
+                support included
+              </>
+            }
+          />
 
-                <div>
-                  <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-2">
-                    {pkg.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
-                    {pkg.description}
-                  </p>
-
-                  <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 mb-5">
-                    <span className="text-[10px] font-mono text-slate-400 block mb-0.5">
-                      Best Suited For:
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 pt-4">
+            {pricingData.map((pkg, i) => (
+              <Reveal key={pkg.id} delay={i * 0.06} className="h-full">
+                <article
+                  className={`relative h-full flex flex-col p-6 ${card} ${hoverLift} ${
+                    pkg.isPopular ? 'bg-gradient-to-b from-[#F0F9FF] to-white ring-2 ring-[#0596D9]/70' : ''
+                  }`}
+                >
+                  {pkg.isPopular && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#027DBC] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_10px_24px_-12px_rgba(2,125,188,0.9)]">
+                      <Sparkles className="w-3.5 h-3.5" /> Most popular
                     </span>
-                    <span className="line-clamp-2">{pkg.targetAudience}</span>
+                  )}
+
+                  <h3 className={`font-display font-semibold text-xl ${ink}`}>{pkg.name}</h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{pkg.description}</p>
+
+                  <div className="mt-5">
+                    <span className={label}>Typical timeline</span>
+                    <p className="mt-1 font-display font-semibold text-2xl leading-tight tracking-[-0.02em] text-[#0596D9]">{pkg.estimatedTimeline}</p>
+                    <p className="mt-1 text-[13px] text-slate-500">Itemized quote after discovery</p>
+                  </div>
+                  <AccentDash className="mt-5" />
+
+                  <div className="mt-5 rounded-2xl bg-[#F5FBFF] border border-[#E0F2FE] p-3.5">
+                    <span className={label}>Best suited for</span>
+                    <p className="mt-1 text-[13px] text-slate-700 leading-relaxed">{pkg.targetAudience}</p>
                   </div>
 
-                  <div className="space-y-2 mb-6 text-xs text-slate-600 dark:text-slate-400 font-mono">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#0A84FF]" />
-                      <span>{pkg.estimatedTimeline}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <RotateCcw className="w-3.5 h-3.5 text-[#00E5FF]" />
-                      <span>{pkg.revisions}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>{pkg.supportPeriod}</span>
-                    </div>
-                  </div>
+                  <ul className="mt-5 space-y-2 text-[13px] text-slate-700">
+                    <li className="flex items-start gap-2">
+                      <RotateCcw className="w-4 h-4 text-[#0596D9] shrink-0 mt-px" /> {pkg.revisions}
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <ShieldCheck className="w-4 h-4 text-[#0596D9] shrink-0 mt-px" /> {pkg.supportPeriod}
+                    </li>
+                  </ul>
 
-                  {/* Highlights */}
-                  <div className="border-t border-slate-200 dark:border-slate-800 pt-4 mb-6">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-2 font-semibold">
-                      What's Included:
-                    </span>
-                    <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-                      {pkg.highlights.map((h, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#0A84FF] shrink-0 mt-0.5" />
+                  <div className="mt-5 pt-5 border-t border-slate-100">
+                    <span className={label}>What's included</span>
+                    <ul className="mt-3 space-y-2.5 text-[13px] text-slate-700 leading-snug">
+                      {pkg.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5">
+                          <span className="w-5 h-5 shrink-0 rounded-full bg-[#E0F2FE] text-[#027DBC] flex items-center justify-center">
+                            <Check className="w-3 h-3" strokeWidth={3} />
+                          </span>
                           <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </div>
 
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-                  <button
-                    onClick={() => onSelectPackage(pkg.name)}
-                    className={`w-full py-2.5 px-4 rounded-lg text-xs font-semibold shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      pkg.isPopular
-                        ? 'bg-[#0A84FF] hover:bg-[#0070E0] text-white'
-                        : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white'
-                    }`}
-                  >
-                    <span>Request a Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Interactive Estimator Callout */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-slate-900 via-[#0B1B2B] to-slate-900 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="max-w-xl">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#00E5FF] font-semibold block mb-1">
-              Custom Calculator
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-white">
-              Need an immediate rough scope calculation?
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2">
-              Use our interactive 7-step estimator to configure your application requirements, timeline preferences, and target features in under 2 minutes.
-            </p>
+                  <div className="mt-auto pt-7">
+                    <button onClick={() => onSelectPackage(pkg.name)} className={`${pkg.isPopular ? btnPrimary : btnOutline} w-full`}>
+                      Request a quote <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-          <button
-            onClick={onOpenEstimator}
-            className="px-6 py-3 rounded-lg bg-[#00E5FF] hover:bg-[#00c8e0] text-slate-950 font-semibold text-xs transition-all shadow-md flex items-center gap-2 shrink-0 cursor-pointer"
-          >
-            <Calculator className="w-4 h-4" />
-            <span>Launch Interactive Estimator</span>
-          </button>
         </div>
-      </div>
+      </section>
+
+      {/* ---------------------------------------------------------- estimator */}
+      <section className="pb-24 lg:pb-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className={`relative overflow-hidden ${tintPanel} px-6 pt-12 pb-40 sm:px-12 sm:pt-14 sm:pb-48 text-center`}>
+              <Skyline className="absolute inset-x-0 bottom-px w-full h-36 sm:h-44 text-[#BAE6FD]" fillClassName="fill-white" />
+              <div className="relative max-w-2xl mx-auto">
+                <p className={label}>Project estimator</p>
+                <h2 className={`mt-3 font-display font-semibold text-[1.9rem] sm:text-[2.6rem] tracking-[-0.04em] leading-[1.05] ${ink}`}>
+                  Need a rough scope <span className="text-[#0596D9]">right now?</span>
+                </h2>
+                <p className="mt-4 text-slate-600 leading-relaxed">
+                  Our 7-step estimator walks you through features, timeline and priorities, and gives you a ballpark in under 2 minutes.
+                </p>
+                <button onClick={onOpenEstimator} className={`${btnPrimary} mt-8`}>
+                  <Calculator className="w-4 h-4" /> Launch the estimator
+                </button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 };

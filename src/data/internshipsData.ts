@@ -59,7 +59,7 @@ export const internshipPrograms: InternshipProgram[] = [
     durationWeeks: 16,
     level: 'Beginner to Advanced',
     modes: ['Online', 'Offline', 'Hybrid'],
-    accent: '#0A84FF',
+    accent: '#0596D9',
     modules: [
       { title: 'Web foundations & TypeScript', weeks: 3, topics: ['Semantic HTML & modern CSS', 'JavaScript in depth', 'TypeScript'] },
       { title: 'React applications', weeks: 4, topics: ['Components & state', 'Routing & data fetching', 'Accessibility'] },

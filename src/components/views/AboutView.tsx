@@ -1,26 +1,84 @@
 import React, { useState } from 'react';
-import { 
-  Target, 
-  Eye, 
-  ShieldCheck, 
-  Lightbulb, 
-  Users, 
-  HeartHandshake, 
-  GraduationCap, 
-  Compass,
+import {
   ArrowRight,
-  Code2,
-  Download,
   Check,
-  Sparkles,
-  Layers
+  Code2,
+  Compass,
+  Cpu,
+  Download,
+  Eye,
+  GraduationCap,
+  HeartHandshake,
+  LifeBuoy,
+  Lightbulb,
+  LucideIcon,
+  PenTool,
+  Rocket,
+  Route,
+  Search,
+  ShieldCheck,
+  Target,
+  Telescope,
+  TrendingUp,
 } from 'lucide-react';
 import { Logo } from '../brand/Logo';
 import { AB_TECHSOL_SVG } from '../../data/logoSvg';
+import { servicesData } from '../../data/servicesData';
+import { internshipPrograms } from '../../data/internshipsData';
+import { projectsData } from '../../data/projectsData';
+import {
+  AccentDash,
+  BraceTitle,
+  btnOutline,
+  btnPrimary,
+  card,
+  DisplayTitle,
+  DotGrid,
+  Eyebrow,
+  Hi,
+  hoverLift,
+  IconCircle,
+  ink,
+  Reveal,
+  sectionAlt,
+  Sep,
+  Skyline,
+  StatBox,
+  tintPanel,
+} from '../common/ui';
 
 interface AboutViewProps {
   onStartProject: () => void;
 }
+
+const label = 'text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500';
+
+const values: { title: string; desc: string; icon: LucideIcon }[] = [
+  { title: 'Innovation', desc: 'Looking for smarter, more efficient architecture instead of accepting the usual friction.', icon: Lightbulb },
+  { title: 'Quality', desc: 'Clean, typed, modular code designed to survive production stress.', icon: ShieldCheck },
+  { title: 'Integrity', desc: 'Honest technical advice. We tell clients when an idea does not need custom code.', icon: Target },
+  { title: 'Transparency', desc: 'Clear roadmaps, visible code repositories and no hidden proprietary traps.', icon: Eye },
+  { title: 'Client Success', desc: 'We measure success by how much time or money our software saves.', icon: HeartHandshake },
+  { title: 'Continuous Learning', desc: 'Tracking emerging technology to separate genuine utility from empty hype.', icon: GraduationCap },
+  { title: 'Long-Term Thinking', desc: 'Databases and codebases designed to grow gracefully for five years and more.', icon: Compass },
+];
+
+const process: { title: string; icon: LucideIcon }[] = [
+  { title: 'Problem', icon: Search },
+  { title: 'Strategy', icon: Route },
+  { title: 'Design', icon: PenTool },
+  { title: 'Technology', icon: Cpu },
+  { title: 'Development', icon: Code2 },
+  { title: 'Deployment', icon: Rocket },
+  { title: 'Support', icon: LifeBuoy },
+  { title: 'Growth', icon: TrendingUp },
+];
+
+const palette = [
+  { name: 'Cyber Cyan', hex: '#38BDF8' },
+  { name: 'Azure Blue', hex: '#0596D9' },
+  { name: 'Obsidian Core', hex: '#07121F' },
+];
 
 export const AboutView: React.FC<AboutViewProps> = ({ onStartProject }) => {
   const [downloadCopied, setDownloadCopied] = useState(false);
@@ -38,240 +96,302 @@ export const AboutView: React.FC<AboutViewProps> = ({ onStartProject }) => {
     setDownloadCopied(true);
     setTimeout(() => setDownloadCopied(false), 3000);
   };
-  const values = [
-    { title: 'Innovation', desc: 'Seeking smarter, more efficient architectural solutions rather than accepting traditional friction.', icon: Lightbulb },
-    { title: 'Quality', desc: 'Writing clean, typed, modular code designed to survive production stresses.', icon: ShieldCheck },
-    { title: 'Integrity', desc: 'Honest technical advisement. We tell clients when an idea does not require custom code.', icon: Target },
-    { title: 'Transparency', desc: 'Clear roadmaps, visible code repositories, and zero hidden proprietary traps.', icon: Eye },
-    { title: 'Client Success', desc: 'Measuring engineering success by how much operational time or money our software saves.', icon: HeartHandshake },
-    { title: 'Continuous Learning', desc: 'Constantly tracking emerging technologies to separate genuine utility from empty hype.', icon: GraduationCap },
-    { title: 'Long-Term Thinking', desc: 'Architecting databases and codebases that can gracefully grow over 5+ years.', icon: Compass },
-  ];
+
+  const scrollToValues = () => document.getElementById('values')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <div className="pt-28 pb-24 bg-white dark:bg-[#07121F] text-slate-900 dark:text-white transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Hero */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#0A84FF] font-mono font-semibold block mb-3">
-            Company Story & Principles
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white leading-tight">
-            Building Technology That Solves Real Problems.
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            AB TechSol was founded on a simple premise: software engineering should be measured by business utility, not technological complexity. We build modern digital products that turn ideas into scalable operational reality.
-          </p>
-        </div>
-
-        {/* Mission & Vision */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-          <div className="p-8 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#0A84FF] font-bold block mb-2">
-              Our Mission
-            </span>
-            <h2 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-3">
-              "To empower businesses with efficient, innovative, and user-focused digital solutions."
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              We partner with organizations to identify operational friction, design intuitive digital interfaces, and build resilient software that enables teams to focus on growth.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold block mb-2">
-              Our Vision
-            </span>
-            <h2 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-3">
-              "To become a trusted technology partner known for quality, creativity, and long-term impact."
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              We strive to set the standard for high-integrity software development in India and internationally, demonstrating that authentic craftsmanship and transparent partnerships endure.
-            </p>
-          </div>
-        </div>
-
-        {/* Core Values Grid */}
-        <div className="mb-20">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase tracking-widest text-[#0A84FF] font-mono font-semibold block mb-2">
-              Foundational Beliefs
-            </span>
-            <h2 className="text-3xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-              Our Guiding Principles
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {values.map((v, idx) => {
-              const Icon = v.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-xl bg-white dark:bg-[#0B1B2B] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow transition-all"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-[#0A84FF]/10 text-[#0A84FF] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold font-display text-slate-900 dark:text-white mb-1.5">
-                    {v.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {v.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Technology Philosophy */}
-        <div className="p-8 sm:p-12 rounded-2xl bg-[#F8FAFC] dark:bg-[#081524] border border-slate-200 dark:border-slate-800 mb-20">
+    <div className="bg-white text-slate-900">
+      {/* ---------------------------------------------------------- hero */}
+      <section className="relative overflow-hidden pt-28 lg:pt-36 pb-12 lg:pb-16">
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(55% 60% at 88% 18%, rgba(5,150,217,0.12), transparent 70%), radial-gradient(40% 50% at 0% 0%, rgba(14,165,233,0.08), transparent 70%)' }}
+        />
+        <DotGrid />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#0A84FF] font-bold block mb-2">
-              Engineering Philosophy
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white mb-4">
-              We Solve Business Problems, Not Fashionable Trends
-            </h2>
-            <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              <p>
-                In the technology industry, companies often default to whatever stack is currently trending on developer forums. At AB TechSol, we take the opposite stance:
+            <Reveal>
+              <Eyebrow words={['Our story', 'Principles', 'People']} />
+            </Reveal>
+            <Reveal delay={0.05}>
+              <DisplayTitle as="h1" accent="real problems." className="mt-6 text-[2.9rem] sm:text-[4rem] lg:text-[4.6rem]">
+                Technology that solves
+              </DisplayTitle>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-6 text-[1.05rem] sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                AB TechSol was founded on a simple premise: software should be measured by business value, not technical complexity. We build modern digital
+                products that turn ideas into dependable, scalable operations.
               </p>
-              <p className="font-semibold text-slate-900 dark:text-white">
-                "The process is: Problem &rarr; Strategy &rarr; Design &rarr; Technology &rarr; Development &rarr; Deployment &rarr; Support &rarr; Growth."
-              </p>
-              <p>
-                We prioritize simplicity, strict type-checking, clean database indexes, and modular component design over hyper-complex architectures that nobody can maintain.
-              </p>
-            </div>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="mt-9 flex flex-col sm:flex-row gap-3">
+                <button onClick={onStartProject} className={btnPrimary}>
+                  Partner with us <ArrowRight className="w-4 h-4" />
+                </button>
+                <button onClick={scrollToValues} className={btnOutline}>
+                  Our principles
+                </button>
+              </div>
+            </Reveal>
           </div>
         </div>
+      </section>
 
-        {/* Founder Section */}
-        <div className="p-8 sm:p-12 rounded-2xl bg-white dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 shadow-lg">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-4 flex flex-col items-center sm:items-start text-center sm:text-left">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#0A84FF] to-[#00E5FF] p-1 shadow-lg mb-4 flex items-center justify-center">
-                <div className="w-full h-full bg-[#07121F] rounded-xl flex items-center justify-center text-white font-display font-extrabold text-3xl">
-                  AB
+      {/* ---------------------------------------------------------- stats */}
+      <section className="pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className={`relative overflow-hidden ${tintPanel} px-5 pt-10 pb-32 sm:px-10 sm:pb-40`}>
+              <Skyline className="absolute inset-x-0 bottom-px w-full h-32 sm:h-40 text-[#BAE6FD]" fillClassName="fill-white" />
+              <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-y-8 sm:divide-x divide-[#0596D9]/15">
+                <StatBox top="Services" bottom="we offer" value={String(servicesData.length)} />
+                <StatBox top="Internship" bottom="tracks" value={String(internshipPrograms.length)} />
+                <StatBox top="Published" bottom="case studies" value={String(projectsData.length)} />
+                <StatBox top="Guiding" bottom="principles" value={String(values.length)} />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- mission & vision */}
+      <section className="py-24 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle
+            lead="Why we"
+            accent="Exist"
+            sub={
+              <>
+                Mission
+                <Sep />
+                Vision
+                <Sep />
+                <Hi>long-term impact</Hi>
+              </>
+            }
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              {
+                icon: Rocket,
+                kicker: 'Our mission',
+                quote: 'To empower businesses with efficient, innovative and user-focused digital solutions.',
+                text: 'We partner with organisations to find operational friction, design intuitive interfaces and build resilient software, so their teams can focus on growth.',
+              },
+              {
+                icon: Telescope,
+                kicker: 'Our vision',
+                quote: 'To become a trusted technology partner known for quality, creativity and long-term impact.',
+                text: 'We want to set the standard for high-integrity software in India and internationally, and show that real craftsmanship and transparent partnerships last.',
+              },
+            ].map((m, i) => (
+              <Reveal key={m.kicker} delay={i * 0.06} className="h-full">
+                <div className={`h-full p-8 sm:p-10 ${card}`}>
+                  <div className="flex items-center gap-3">
+                    <IconCircle icon={m.icon} size="md" />
+                    <span className={label}>{m.kicker}</span>
+                  </div>
+                  <h3 className={`mt-6 font-display font-semibold text-xl sm:text-[1.4rem] leading-snug tracking-[-0.02em] ${ink}`}>"{m.quote}"</h3>
+                  <AccentDash className="mt-5" />
+                  <p className="mt-5 text-[15px] text-slate-600 leading-relaxed">{m.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- values */}
+      <section id="values" className={`scroll-mt-24 py-24 lg:py-28 ${sectionAlt}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle
+            lead="Our"
+            accent="Principles"
+            sub={
+              <>
+                {values.length} principles
+                <Sep />
+                one promise: <Hi>no hidden traps</Hi>
+              </>
+            }
+          />
+          <div className="flex flex-wrap justify-center gap-5">
+            {values.map((v, i) => (
+              <Reveal key={v.title} delay={i * 0.06} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]">
+                <div className={`h-full p-6 ${card} ${hoverLift}`}>
+                  <IconCircle icon={v.icon} size="md" />
+                  <h3 className={`mt-5 font-display font-semibold text-lg ${ink}`}>{v.title}</h3>
+                  <AccentDash />
+                  <p className="mt-4 text-sm text-slate-600 leading-relaxed">{v.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- how we work */}
+      <section className="py-24 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle
+            lead="How we"
+            accent="Work"
+            sub={
+              <>
+                Problem first
+                <Sep />
+                technology second
+                <Sep />
+                <Hi>support after launch</Hi>
+              </>
+            }
+          />
+          <Reveal className="text-center max-w-4xl mx-auto">
+            <p className={`font-display font-bold text-[2rem] sm:text-[2.8rem] lg:text-[3.2rem] leading-[1.02] tracking-[-0.045em] ${ink}`}>
+              We solve business problems, not <span className="text-[#0596D9]">fashionable trends</span>
+            </p>
+            <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              Many teams default to whatever stack is trending this month. We take the opposite stance: simplicity, strict type-checking, clean database indexes
+              and modular components, over complex architecture nobody can maintain.
+            </p>
+          </Reveal>
+
+          <ol className="mt-16 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-y-10 gap-x-4" aria-label="Our process">
+            {process.map((s, i) => (
+              <li key={s.title}>
+                <Reveal delay={i * 0.06} className="flex flex-col items-center text-center">
+                  <IconCircle icon={s.icon} size="lg" />
+                  <span className="mt-4 text-[11px] font-semibold tabular-nums tracking-[0.16em] text-slate-500">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`mt-1 font-display font-semibold text-[15px] ${ink}`}>{s.title}</span>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- founder */}
+      <section className={`py-24 lg:py-28 ${sectionAlt}`}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle lead="Meet the" accent="Founder" />
+          <Reveal>
+            <div className={`p-8 sm:p-12 ${card}`}>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+                  <span className="w-24 h-24 rounded-full border border-[#0596D9]/35 bg-[#F0F9FF] text-[#0596D9] flex items-center justify-center font-display font-semibold text-3xl">
+                    AB
+                  </span>
+                  <h3 className={`mt-5 font-display font-semibold text-xl ${ink}`}>AB</h3>
+                  <p className="mt-1 text-[13px] font-semibold text-[#027DBC]">Founder / Technology Lead</p>
+                  <p className="mt-1 text-[13px] text-slate-500">AB TechSol · Software &amp; Digital Solutions</p>
+                </div>
+
+                <div className="md:col-span-8 space-y-4 text-[15px] text-slate-600 leading-relaxed">
+                  <p>As Founder and Technology Lead, AB oversees system architecture, technical strategy and engineering quality across every client engagement.</p>
+                  <p>
+                    The focus is full-stack application architecture, database engineering and practical AI, always aimed at digital products that deliver
+                    measurable operational value.
+                  </p>
+                  <div className="flex items-start gap-3 rounded-2xl bg-[#F5FBFF] border border-[#E0F2FE] p-4 text-[13px] text-slate-600">
+                    <ShieldCheck className="w-5 h-5 text-[#0596D9] shrink-0" />
+                    <p>
+                      <strong className={ink}>Authenticity standard:</strong> AB TechSol operates with complete transparency. We do not invent employee counts,
+                      awards or testimonials. Every client milestone is verifiable.
+                    </p>
+                  </div>
                 </div>
               </div>
-              <h2 className="text-xl font-bold font-display text-slate-900 dark:text-white">
-                AB
-              </h2>
-              <div className="text-xs font-mono text-[#0A84FF] font-semibold mt-0.5">
-                Founder / Technology Lead
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                AB TechSol &middot; Software & Digital Solutions
-              </div>
             </div>
-
-            <div className="md:col-span-8 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              <p>
-                As Founder and Technology Lead, AB oversees system architecture, technical strategy, and engineering quality across all client engagements.
-              </p>
-              <p>
-                With a focus on full-stack application architecture, database engineering, and practical AI implementations, the objective remains centered on engineering digital products that provide quantifiable operational value to organizations.
-              </p>
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                <strong>Authenticity Standard:</strong> AB TechSol operates with complete transparency. We do not manufacture fictitious employee counts, awards, or fabricated testimonials. Every client milestone is verifiable.
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
+      </section>
 
-        {/* Brand Identity & Official Logo Assets Showcase */}
-        <div className="mt-20 p-8 sm:p-10 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#00E5FF] tracking-wider uppercase mb-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#00E5FF]" />
-                <span>Visual Identity & Brand Architecture</span>
-              </div>
-              <h2 className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-                Official AB TechSol Brand Mark
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-                Interlocking slanted monogram seamlessly uniting the dynamic ascending letter <strong>A</strong> with the precision dual loops of <strong>B</strong> in electric cyan-to-azure gradients, representing cutting-edge engineering and agile digital transformation.
-              </p>
-            </div>
-
-            <button
-              onClick={handleDownloadSvg}
-              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow flex items-center gap-2 transition-all cursor-pointer shrink-0 self-start md:self-auto"
-            >
+      {/* ---------------------------------------------------------- brand */}
+      <section className="py-24 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BraceTitle
+            lead="Our"
+            accent="Brand"
+            sub={
+              <>
+                Official mark
+                <Sep />3 lockups
+                <Sep />
+                <Hi>free SVG download</Hi>
+              </>
+            }
+          />
+          <Reveal className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p className="text-[15px] text-slate-600 leading-relaxed max-w-2xl">
+              An interlocking, slanted monogram that joins a rising <strong className={ink}>A</strong> with the twin loops of{' '}
+              <strong className={ink}>B</strong> in a cyan-to-azure gradient, for precise engineering and steady digital progress.
+            </p>
+            <button onClick={handleDownloadSvg} className={`${btnOutline} shrink-0 self-start md:self-auto`}>
               {downloadCopied ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-500" />
-                  <span>SVG Downloaded!</span>
+                  <Check className="w-4 h-4 text-emerald-600" />
+                  <span>SVG downloaded</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-4 h-4 text-[#00E5FF] dark:text-[#0A84FF]" />
-                  <span>Download Official Vector (.SVG)</span>
+                  <Download className="w-4 h-4" />
+                  <span>Download official vector (.SVG)</span>
                 </>
               )}
             </button>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+            {[
+              { name: 'Primary horizontal lockup', logo: <Logo variant="horizontal" size="md" /> },
+              { name: 'Stacked emblem', logo: <Logo variant="stacked" size="md" /> },
+              { name: 'Digital mark / app icon', logo: <Logo variant="symbol" size="lg" /> },
+            ].map((l, i) => (
+              <Reveal key={l.name} delay={i * 0.06} className="h-full">
+                <div className={`h-full p-6 min-h-[180px] flex flex-col items-center justify-center text-center ${card}`}>
+                  <span className={`${label} mb-5`}>{l.name}</span>
+                  {l.logo}
+                </div>
+              </Reveal>
+            ))}
           </div>
 
-          {/* Logo Showcase Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            {/* Primary Horizontal */}
-            <div className="p-6 rounded-xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center min-h-[160px] text-center">
-              <span className="text-[10px] font-mono uppercase text-slate-400 mb-4 tracking-wider">
-                Primary Horizontal Lockup
+          <Reveal className="mt-8 flex flex-wrap items-center gap-2.5">
+            <span className={label}>Brand palette</span>
+            {palette.map((c) => (
+              <span key={c.hex} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] border border-slate-200 text-slate-600">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: c.hex }} />
+                {c.name} ({c.hex})
               </span>
-              <Logo variant="horizontal" size="md" />
-            </div>
-
-            {/* Stacked Emblem */}
-            <div className="p-6 rounded-xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center min-h-[160px] text-center">
-              <span className="text-[10px] font-mono uppercase text-slate-400 mb-4 tracking-wider">
-                Stacked Executive Emblem
-              </span>
-              <Logo variant="stacked" size="md" />
-            </div>
-
-            {/* Standalone Symbol / App Icon */}
-            <div className="p-6 rounded-xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center min-h-[160px] text-center">
-              <span className="text-[10px] font-mono uppercase text-slate-400 mb-4 tracking-wider">
-                Digital Mark / App Favicon
-              </span>
-              <Logo variant="symbol" size="lg" />
-            </div>
-          </div>
-
-          {/* Color Matrix */}
-          <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs font-mono">
-            <span className="text-slate-400">Official Brand Palette:</span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#00F5FF]" />
-              <span>Cyber Cyan (#00F5FF)</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0A84FF]" />
-              <span>Azure Blue (#0A84FF)</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#07121F]" />
-              <span>Obsidian Core (#07121F)</span>
-            </span>
-          </div>
+            ))}
+          </Reveal>
         </div>
+      </section>
 
-        {/* Bottom CTA */}
-        <div className="mt-16 text-center">
-          <button
-            onClick={onStartProject}
-            className="px-7 py-3.5 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold shadow transition-all inline-flex items-center gap-2 cursor-pointer"
-          >
-            <span>Partner With AB TechSol</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+      {/* ---------------------------------------------------------- CTA */}
+      <section className="pb-24 lg:pb-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#027DBC] to-[#0369A1] text-white px-8 py-14 sm:px-14 sm:py-16">
+              <div aria-hidden className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)', backgroundSize: '20px 20px' }} />
+              <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="max-w-xl">
+                  <h2 className="font-display font-semibold text-3xl sm:text-[2.6rem] tracking-[-0.04em] leading-[1.05]">Have a problem worth solving?</h2>
+                  <p className="mt-3 text-white/90">Tell us what slows your team down. We'll tell you honestly whether it needs custom software.</p>
+                </div>
+                <button
+                  onClick={onStartProject}
+                  className="shrink-0 h-12 px-7 rounded-full bg-white text-[#0369A1] font-semibold hover:bg-slate-50 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.35)] active:scale-[0.97] transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  Partner with AB TechSol <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

@@ -1,108 +1,134 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Plus, Search } from 'lucide-react';
 import { faqData } from '../../data/faqData';
-import { ChevronDown, Search } from 'lucide-react';
+import { BraceTitle, Hi, Reveal, Sep, ink, sectionAlt, spring } from '../common/ui';
+
+const categories = [
+  { id: 'all', label: 'All Questions' },
+  { id: 'general', label: 'General' },
+  { id: 'pricing', label: 'Pricing' },
+  { id: 'process', label: 'Process' },
+  { id: 'technical', label: 'Technical' },
+  { id: 'support', label: 'Support' },
+];
 
 export const FAQSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(faqData[0].id);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCat, setSelectedCat] = useState<string>('all');
 
-  const categories = [
-    { id: 'all', label: 'All Questions' },
-    { id: 'general', label: 'General' },
-    { id: 'pricing', label: 'Pricing' },
-    { id: 'process', label: 'Process' },
-    { id: 'technical', label: 'Technical' },
-    { id: 'support', label: 'Support' },
-  ];
-
-  const filteredFaqs = faqData.filter((item) => {
-    const matchesCat = selectedCat === 'all' || item.category === selectedCat;
-    const matchesQuery =
-      item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.answer.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCat && matchesQuery;
-  });
+  const query = searchQuery.toLowerCase();
+  const filteredFaqs = faqData.filter(
+    (item) =>
+      (selectedCat === 'all' || item.category === selectedCat) &&
+      (item.question.toLowerCase().includes(query) || item.answer.toLowerCase().includes(query)),
+  );
 
   return (
-    <section id="faq-section" className="py-24 bg-[#F5F8FC] dark:bg-[#081524] transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase tracking-widest text-[#0A84FF] font-mono font-semibold block mb-2">
-            Clarity & Transparency
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            Honest answers regarding our technical process, pricing philosophy, code ownership, and post-launch maintenance.
-          </p>
-        </div>
+    <section id="faq-section" className={`py-24 lg:py-28 ${sectionAlt}`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <BraceTitle
+          lead="Your"
+          accent="Questions"
+          className="mb-10 lg:mb-12"
+          sub={
+            <>
+              {faqData.length} straight answers
+              <Sep />
+              Pricing, process, <Hi>code ownership</Hi>
+              <Sep />
+              Support
+            </>
+          }
+        />
 
-        {/* Search & Filter Controls */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 mb-8">
-          <div className="relative w-full sm:flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        {/* Search & filter */}
+        <Reveal className="mb-8">
+          <div className="relative">
+            <Search aria-hidden className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search questions"
               placeholder="Search questions (e.g. pricing, source code, hosting)..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0A84FF]"
+              className={`w-full h-12 pl-11 pr-5 rounded-full bg-white border border-slate-300 text-[15px] ${ink} placeholder:text-slate-500 shadow-[0_10px_30px_-22px_rgba(11,26,51,0.35)] focus:outline-none focus:border-[#0596D9] focus:ring-4 focus:ring-[#0EA5E9]/20 transition`}
             />
           </div>
-
-          <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg">
-            {categories.map((c) => (
-              <button
-                key={c.id}
-                onClick={() => setSelectedCat(c.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
-                  selectedCat === c.id
-                    ? 'bg-white dark:bg-[#0B1B2B] text-slate-900 dark:text-white font-semibold shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {categories.map((c) => {
+              const active = selectedCat === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setSelectedCat(c.id)}
+                  aria-pressed={active}
+                  className={`h-9 px-4 rounded-full border text-[13px] font-semibold whitespace-nowrap active:scale-[0.97] transition cursor-pointer ${
+                    active
+                      ? 'bg-[#027DBC] border-[#027DBC] text-white'
+                      : 'bg-white border-slate-200 text-slate-600 hover:border-[#0596D9] hover:text-[#027DBC]'
+                  }`}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </Reveal>
 
-        {/* FAQ Accordion List */}
+        {/* Accordion */}
         <div className="space-y-3">
           {filteredFaqs.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500 bg-white dark:bg-[#0B1B2B] rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="p-8 text-center text-sm text-slate-600 bg-white rounded-2xl border border-slate-200/80">
               No matching questions found for "{searchQuery}". Please contact us directly for specific inquiries.
             </div>
           ) : (
             filteredFaqs.map((faq) => {
               const isOpen = openId === faq.id;
+              const panelId = `faq-panel-${faq.id}`;
               return (
                 <div
                   key={faq.id}
-                  className="rounded-xl bg-white dark:bg-[#0B1B2B] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm transition-colors"
+                  className={`rounded-2xl bg-white border transition-[box-shadow,border-color] duration-300 ${
+                    isOpen
+                      ? 'border-[#0596D9]/30 shadow-[0_16px_40px_-24px_rgba(11,26,51,0.35)]'
+                      : 'border-slate-200/80 shadow-[0_10px_30px_-24px_rgba(11,26,51,0.25)]'
+                  }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full px-5 sm:px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0596D9]"
                   >
-                    <span className="text-sm font-bold font-display text-slate-900 dark:text-white">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#0A84FF]' : ''
+                    <span className={`text-[15px] sm:text-base font-semibold ${ink}`}>{faq.question}</span>
+                    <span
+                      aria-hidden
+                      className={`w-8 h-8 shrink-0 rounded-full border flex items-center justify-center text-[#0596D9] transition-[transform,background-color,border-color] duration-300 ${
+                        isOpen ? 'rotate-45 border-[#0596D9]/40 bg-[#F0F9FF]' : 'border-slate-200'
                       }`}
-                    />
+                    >
+                      <Plus className="w-4 h-4" />
+                    </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={spring}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-5 sm:px-6 pb-5 text-[15px] text-slate-600 leading-relaxed">{faq.answer}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })

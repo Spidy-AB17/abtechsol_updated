@@ -2,10 +2,10 @@ import React, { useId, useState } from 'react';
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Loader2, LucideIcon } from 'lucide-react';
 
 export const inputClass = (error?: string, withIcon = false) =>
-  `w-full h-11 ${withIcon ? 'pl-10' : 'pl-3.5'} pr-3.5 text-sm rounded-xl bg-white dark:bg-[#07121F] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 ${
+  `w-full h-11 ${withIcon ? 'pl-10' : 'pl-3.5'} pr-3.5 text-sm rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 ${
     error
-      ? 'border-rose-400 dark:border-rose-500/70 focus:ring-rose-500/15'
-      : 'border-slate-300 dark:border-slate-700 focus:border-[#0A84FF] focus:ring-[#0A84FF]/15'
+      ? 'border-rose-400 focus:ring-rose-500/15'
+      : 'border-slate-300 focus:border-[#0596D9] focus:ring-[#0596D9]/15'
   }`;
 
 interface FieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -21,7 +21,7 @@ export const Field: React.FC<FieldProps> = ({ label, icon: Icon, error, hint, ty
   const isPassword = type === 'password';
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+      <label htmlFor={id} className="block text-[13px] font-semibold text-slate-700 mb-1.5">
         {label}
       </label>
       <div className="relative">
@@ -41,14 +41,14 @@ export const Field: React.FC<FieldProps> = ({ label, icon: Icon, error, hint, ty
             type="button"
             onClick={() => setReveal((v) => !v)}
             aria-label={reveal ? 'Hide password' : 'Show password'}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 active:scale-95 transition"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:text-slate-700 active:scale-95 transition"
           >
             {reveal ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         )}
       </div>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-rose-600">
           {error}
         </p>
       ) : (
@@ -59,9 +59,9 @@ export const Field: React.FC<FieldProps> = ({ label, icon: Icon, error, hint, ty
 };
 
 const noticeStyles = {
-  error: { icon: AlertCircle, cls: 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300' },
-  success: { icon: CheckCircle2, cls: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300' },
-  info: { icon: Info, cls: 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-900/60 text-sky-800 dark:text-sky-200' },
+  error: { icon: AlertCircle, cls: 'bg-rose-50 border-rose-200 text-rose-700' },
+  success: { icon: CheckCircle2, cls: 'bg-emerald-50 border-emerald-200 text-emerald-700' },
+  info: { icon: Info, cls: 'bg-sky-50 border-sky-200 text-sky-800' },
 };
 
 export const Notice: React.FC<{ kind: keyof typeof noticeStyles; children: React.ReactNode }> = ({ kind, children }) => {
@@ -83,7 +83,7 @@ export const SubmitButton: React.FC<{ busy: boolean; children: React.ReactNode; 
   <button
     type="submit"
     disabled={busy}
-    className={`w-full h-11 px-4 rounded-full bg-[#0070E0] hover:bg-[#005FC0] active:scale-[0.98] text-white text-sm font-semibold shadow-[0_12px_26px_-12px_rgba(0,112,224,0.8)] transition-[transform,background-color] duration-100 flex items-center justify-center gap-2 disabled:opacity-60 disabled:active:scale-100 cursor-pointer disabled:cursor-wait ${className}`}
+    className={`w-full h-11 px-4 rounded-full bg-[#027DBC] hover:bg-[#0369A1] active:scale-[0.98] text-white text-sm font-semibold shadow-[0_12px_26px_-12px_rgba(2,125,188,0.8)] transition-[transform,background-color] duration-100 flex items-center justify-center gap-2 disabled:opacity-60 disabled:active:scale-100 cursor-pointer disabled:cursor-wait ${className}`}
   >
     {busy ? (
       <>

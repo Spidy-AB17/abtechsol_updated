@@ -56,14 +56,14 @@ export const Logo: React.FC<LogoProps> = ({
       ? 'text-white'
       : theme === 'light'
       ? 'text-slate-900'
-      : 'text-slate-900 dark:text-white';
+      : 'text-slate-900';
 
   const subtextColor =
     theme === 'dark'
       ? 'text-slate-400'
       : theme === 'light'
       ? 'text-slate-500'
-      : 'text-slate-500 dark:text-slate-400';
+      : 'text-slate-500';
 
   const isStacked = variant === 'stacked';
 

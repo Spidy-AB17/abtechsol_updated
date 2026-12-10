@@ -8,11 +8,11 @@ import { programIcons } from '../views/InternshipsView';
 
 const STATUSES: InternshipApplication['status'][] = ['Applied', 'Shortlisted', 'Enrolled', 'Completed', 'Rejected'];
 const statusColor: Record<InternshipApplication['status'], string> = {
-  Applied: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
-  Shortlisted: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-  Enrolled: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-  Completed: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
-  Rejected: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
+  Applied: 'bg-sky-500/10 text-sky-600',
+  Shortlisted: 'bg-amber-500/10 text-amber-600',
+  Enrolled: 'bg-emerald-500/10 text-emerald-600',
+  Completed: 'bg-violet-500/10 text-violet-600',
+  Rejected: 'bg-rose-500/10 text-rose-600',
 };
 
 export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack: () => void; onLogout: () => void }> = ({
@@ -64,22 +64,22 @@ export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack
   const counts = useMemo(() => Object.fromEntries(STATUSES.map((s) => [s, (apps || []).filter((a) => a.status === s).length])), [apps]);
 
   return (
-    <div className="pt-28 pb-24 min-h-screen bg-white dark:bg-[#07121F] text-slate-900 dark:text-white">
+    <div className="pt-28 pb-24 min-h-screen bg-white text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-200">
           <div>
-            <button onClick={onBack} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+            <button onClick={onBack} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">
               <ArrowLeft className="w-3.5 h-3.5" /> Project enquiries
             </button>
             <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold font-display tracking-tight">Internship applications</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Review applicants and move them through admissions. Students see status changes in their portal.</p>
+            <p className="text-sm text-slate-500 mt-1">Review applicants and move them through admissions. Students see status changes in their portal.</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">{adminEmail}</span>
-            <button onClick={load} className="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span className="text-xs font-mono text-slate-500 hidden sm:inline">{adminEmail}</span>
+            <button onClick={load} className="h-9 px-3 rounded-lg border border-slate-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh
             </button>
-            <button onClick={onLogout} className="h-9 px-3 rounded-lg border border-rose-300 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <button onClick={onLogout} className="h-9 px-3 rounded-lg border border-rose-300 text-rose-600 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <LogOut className="w-3.5 h-3.5" /> Sign out
             </button>
           </div>
@@ -90,10 +90,10 @@ export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack
             <button
               key={s}
               onClick={() => setStatus(status === s ? 'all' : s)}
-              className={`text-left rounded-2xl border p-4 transition cursor-pointer ${status === s ? 'border-[#0A84FF] ring-2 ring-[#0A84FF]/20' : 'border-slate-200 dark:border-slate-800'}`}
+              className={`text-left rounded-2xl border p-4 transition cursor-pointer ${status === s ? 'border-[#0596D9] ring-2 ring-[#0596D9]/20' : 'border-slate-200'}`}
             >
               <div className="text-2xl font-display font-extrabold">{counts[s] ?? 0}</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">{s}</div>
+              <div className="text-xs text-slate-500">{s}</div>
             </button>
           ))}
         </div>
@@ -112,16 +112,16 @@ export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack
         {error && <div className="mb-4"><Notice kind="error">{error}</Notice></div>}
 
         {apps === null ? (
-          <div className="h-40 rounded-2xl bg-slate-100 dark:bg-[#0B1B2B] animate-pulse" />
+          <div className="h-40 rounded-2xl bg-slate-100 animate-pulse" />
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-sm text-slate-500">No applications match.</div>
+          <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">No applications match.</div>
         ) : (
           <div className="space-y-3">
             {filtered.map((a) => {
               const p = programById(a.program_id)!;
               const Icon = programIcons[a.program_id];
               return (
-                <article key={a.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1B2B] p-5">
+                <article key={a.id} className="rounded-2xl border border-slate-200 bg-white p-5">
                   <div className="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
                     <div className="flex items-start gap-3 min-w-0">
                       <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${p.accent}1f`, color: p.accent }}>
@@ -129,11 +129,11 @@ export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack
                       </span>
                       <div className="min-w-0">
                         <div className="font-semibold">{a.full_name}</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-3 gap-y-1 mt-0.5">
-                          <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1 hover:text-[#0A84FF]"><Mail className="w-3 h-3" />{a.email}</a>
-                          <a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-1 hover:text-[#0A84FF]"><Phone className="w-3 h-3" />{a.phone}</a>
+                        <div className="text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-1 mt-0.5">
+                          <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1 hover:text-[#0596D9]"><Mail className="w-3 h-3" />{a.email}</a>
+                          <a href={`tel:${a.phone.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-1 hover:text-[#0596D9]"><Phone className="w-3 h-3" />{a.phone}</a>
                         </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-300 mt-1.5">
+                        <div className="text-xs text-slate-600 mt-1.5">
                           {p.shortName} · {a.mode} · {a.qualification}, {a.college} ({a.graduation_year}) · applied {new Date(a.created_at).toLocaleDateString()}
                         </div>
                       </div>
@@ -144,16 +144,16 @@ export const InternshipApplicationsAdmin: React.FC<{ adminEmail?: string; onBack
                         value={a.status}
                         onChange={(e) => changeStatus(a.id, e.target.value as InternshipApplication['status'])}
                         aria-label={`Change status for ${a.full_name}`}
-                        className="h-9 px-2.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#07121F] border border-slate-300 dark:border-slate-700 cursor-pointer"
+                        className="h-9 px-2.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 cursor-pointer"
                       >
                         {STATUSES.map((s) => <option key={s}>{s}</option>)}
                       </select>
                     </div>
                   </div>
                   {(a.motivation || a.profile_url) && (
-                    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 space-y-2">
+                    <div className="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600 space-y-2">
                       {a.profile_url && (
-                        <a href={a.profile_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-[#0A84FF] hover:underline break-all">
+                        <a href={a.profile_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-[#0596D9] hover:underline break-all">
                           {a.profile_url} <ExternalLink className="w-3 h-3" />
                         </a>
                       )}

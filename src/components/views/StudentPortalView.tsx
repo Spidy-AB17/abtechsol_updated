@@ -59,7 +59,7 @@ const spring = { type: 'spring' as const, bounce: 0, duration: 0.4 };
 const PasswordRules: React.FC<{ password: string }> = ({ password }) => (
   <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1" aria-label="Password requirements">
     {passwordChecks(password).map((c) => (
-      <li key={c.label} className={`flex items-center gap-1.5 text-xs transition-colors ${c.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
+      <li key={c.label} className={`flex items-center gap-1.5 text-xs transition-colors ${c.ok ? 'text-emerald-600' : 'text-slate-500'}`}>
         {c.ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
         {c.label}
       </li>
@@ -174,7 +174,7 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
   return (
     <div className="w-full max-w-md">
       {(mode === 'signin' || mode === 'signup') && (
-        <div role="tablist" className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-[#06101B] border border-slate-200 dark:border-slate-800 mb-7">
+        <div role="tablist" className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 border border-slate-200 mb-7">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -182,11 +182,11 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
               aria-selected={mode === t.id}
               onClick={() => go(t.id)}
               className={`relative h-10 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                mode === t.id ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                mode === t.id ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               {mode === t.id && (
-                <motion.span layoutId="auth-tab" transition={spring} className="absolute inset-0 rounded-xl bg-white dark:bg-[#0B1B2B] shadow-sm border border-slate-200/70 dark:border-slate-700/70" />
+                <motion.span layoutId="auth-tab" transition={spring} className="absolute inset-0 rounded-xl bg-white shadow-sm border border-slate-200/70" />
               )}
               <span className="relative">{t.label}</span>
             </button>
@@ -199,8 +199,8 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
           {mode === 'signin' && (
             <form onSubmit={handleSignIn} noValidate className="space-y-4">
               <div className="mb-2">
-                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33] dark:text-white">Welcome back</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Sign in to track your applications.</p>
+                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33]">Welcome back</h1>
+                <p className="text-sm text-slate-500 mt-1">Sign in to track your applications.</p>
               </div>
               {formError && (
                 <Notice kind="error">
@@ -218,7 +218,7 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
               <Field label="Password" icon={Lock} type="password" autoComplete="current-password" value={password} error={errors.password}
                 onChange={(e) => setPassword(e.target.value)} />
               <div className="flex justify-end -mt-1">
-                <button type="button" onClick={() => go('forgot')} className="text-[13px] font-semibold text-[#0A84FF] hover:underline cursor-pointer">
+                <button type="button" onClick={() => go('forgot')} className="text-[13px] font-semibold text-[#0596D9] hover:underline cursor-pointer">
                   Forgot password?
                 </button>
               </div>
@@ -231,8 +231,8 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
           {mode === 'signup' && (
             <form onSubmit={handleSignUp} noValidate className="space-y-4">
               <div className="mb-2">
-                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33] dark:text-white">Create your account</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">One account for every internship you apply to.</p>
+                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33]">Create your account</h1>
+                <p className="text-sm text-slate-500 mt-1">One account for every internship you apply to.</p>
               </div>
               {formError && <Notice kind="error">{formError}</Notice>}
               <Field label="Full name" icon={User} autoComplete="name" value={fullName} error={errors.fullName}
@@ -246,7 +246,7 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
               <SubmitButton busy={busy} busyLabel="Creating account…">
                 Create account <ArrowRight className="w-4 h-4" />
               </SubmitButton>
-              <p className="text-xs text-slate-500 dark:text-slate-400 text-center leading-relaxed">
+              <p className="text-xs text-slate-500 text-center leading-relaxed">
                 By creating an account you agree to our{' '}
                 <button type="button" onClick={() => onNavigate('terms')} className="underline cursor-pointer">Terms</button> and{' '}
                 <button type="button" onClick={() => onNavigate('privacy')} className="underline cursor-pointer">Privacy Policy</button>.
@@ -256,12 +256,12 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
 
           {mode === 'forgot' && (
             <form onSubmit={handleForgot} noValidate className="space-y-4">
-              <button type="button" onClick={() => go('signin')} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+              <button type="button" onClick={() => go('signin')} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">
                 <ArrowLeft className="w-4 h-4" /> Back to sign in
               </button>
               <div>
-                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33] dark:text-white">Reset your password</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">We'll email you a secure link to choose a new one.</p>
+                <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33]">Reset your password</h1>
+                <p className="text-sm text-slate-500 mt-1">We'll email you a secure link to choose a new one.</p>
               </div>
               {formError && <Notice kind="error">{formError}</Notice>}
               <Field label="Email" icon={Mail} type="email" autoComplete="email" value={email} error={errors.email}
@@ -272,15 +272,15 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
 
           {(mode === 'check-email' || mode === 'reset-sent') && (
             <div className="text-center">
-              <span className="mx-auto w-16 h-16 rounded-2xl bg-[#0A84FF]/10 text-[#0A84FF] flex items-center justify-center">
+              <span className="mx-auto w-16 h-16 rounded-2xl bg-[#0596D9]/10 text-[#0596D9] flex items-center justify-center">
                 <MailCheck className="w-8 h-8" />
               </span>
-              <h1 className="mt-6 font-display font-semibold text-2xl tracking-[-0.035em] text-[#0B1A33] dark:text-white">Check your inbox</h1>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <h1 className="mt-6 font-display font-semibold text-2xl tracking-[-0.035em] text-[#0B1A33]">Check your inbox</h1>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                 {mode === 'check-email' ? (
-                  <>We sent a confirmation link to <strong className="text-slate-900 dark:text-white">{email.trim()}</strong>. Open it on this device to activate your account.</>
+                  <>We sent a confirmation link to <strong className="text-slate-900">{email.trim()}</strong>. Open it on this device to activate your account.</>
                 ) : (
-                  <>If an account exists for <strong className="text-slate-900 dark:text-white">{email.trim()}</strong>, a password reset link is on its way.</>
+                  <>If an account exists for <strong className="text-slate-900">{email.trim()}</strong>, a password reset link is on its way.</>
                 )}
               </p>
               <div className="mt-6 space-y-3">
@@ -290,16 +290,16 @@ const AuthCard: React.FC<{ onNavigate: (p: PageId) => void }> = ({ onNavigate })
                   <button
                     onClick={handleResend}
                     disabled={cooldown > 0}
-                    className="w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 disabled:opacity-60 cursor-pointer disabled:cursor-default"
+                    className="w-full h-11 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 disabled:opacity-60 cursor-pointer disabled:cursor-default"
                   >
                     {cooldown > 0 ? `Resend email in ${cooldown}s` : 'Resend email'}
                   </button>
                 )}
-                <button onClick={() => go('signin')} className="w-full h-11 rounded-xl text-sm font-semibold text-[#0A84FF] hover:bg-[#0A84FF]/5 cursor-pointer">
+                <button onClick={() => go('signin')} className="w-full h-11 rounded-xl text-sm font-semibold text-[#0596D9] hover:bg-[#0596D9]/5 cursor-pointer">
                   Back to sign in
                 </button>
               </div>
-              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">Can't find it? Check spam or promotions.</p>
+              <p className="mt-4 text-xs text-slate-500">Can't find it? Check spam or promotions.</p>
             </div>
           )}
         </motion.div>
@@ -326,12 +326,12 @@ const SetNewPassword: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="w-full max-w-md space-y-4">
-      <span className="w-14 h-14 rounded-2xl bg-[#0A84FF]/10 text-[#0A84FF] flex items-center justify-center">
+      <span className="w-14 h-14 rounded-2xl bg-[#0596D9]/10 text-[#0596D9] flex items-center justify-center">
         <KeyRound className="w-7 h-7" />
       </span>
       <div>
-        <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33] dark:text-white">Choose a new password</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">You'll stay signed in on this device.</p>
+        <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.035em] text-[#0B1A33]">Choose a new password</h1>
+        <p className="text-sm text-slate-500 mt-1">You'll stay signed in on this device.</p>
       </div>
       {error && <Notice kind="error">{error}</Notice>}
       <Field label="New password" icon={Lock} type="password" autoComplete="new-password" value={password}
@@ -347,8 +347,8 @@ const STEPS: InternshipApplication['status'][] = ['Applied', 'Shortlisted', 'Enr
 const StatusTrack: React.FC<{ status: InternshipApplication['status']; accent: string }> = ({ status, accent }) => {
   if (status === 'Rejected') {
     return (
-      <p className="text-[13px] text-slate-600 dark:text-slate-400">
-        <span className="inline-block px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold text-xs mr-2">Not selected</span>
+      <p className="text-[13px] text-slate-600">
+        <span className="inline-block px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 font-semibold text-xs mr-2">Not selected</span>
         Not selected for this cohort. You're welcome to apply to another track.
       </p>
     );
@@ -359,9 +359,9 @@ const StatusTrack: React.FC<{ status: InternshipApplication['status']; accent: s
       {STEPS.map((s, i) => (
         <li key={s}>
           <span className="block h-1.5 rounded-full transition-colors" style={{ backgroundColor: i <= current ? accent : undefined }}>
-            {i > current && <span className="block h-full rounded-full bg-slate-200 dark:bg-slate-800" />}
+            {i > current && <span className="block h-full rounded-full bg-slate-200" />}
           </span>
-          <span className={`mt-1.5 block text-[11px] font-semibold ${i <= current ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>{s}</span>
+          <span className={`mt-1.5 block text-[11px] font-semibold ${i <= current ? 'text-slate-900' : 'text-slate-400'}`}>{s}</span>
         </li>
       ))}
     </ol>
@@ -445,19 +445,19 @@ const ApplyForm: React.FC<{ program: InternshipProgram; session: Session; onClos
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 16 }}
       transition={spring}
-      className="scroll-mt-28 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1B2B] overflow-hidden"
+      className="scroll-mt-28 rounded-3xl border border-slate-200 bg-white overflow-hidden"
     >
-      <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 border-b border-slate-200 dark:border-slate-800" style={{ background: `${program.accent}0f` }}>
+      <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 border-b border-slate-200" style={{ background: `${program.accent}0f` }}>
         <div className="flex items-center gap-3">
           <span className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ backgroundColor: program.accent }}>
             <Icon className="w-5 h-5" />
           </span>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Application</div>
-            <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white leading-tight">{program.name}</h2>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Application</div>
+            <h2 className="font-display font-bold text-lg text-slate-900 leading-tight">{program.name}</h2>
           </div>
         </div>
-        <button onClick={onClose} aria-label="Close application form" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+        <button onClick={onClose} aria-label="Close application form" className="p-2 rounded-full hover:bg-slate-100 cursor-pointer">
           <X className="w-5 h-5 text-slate-500" />
         </button>
       </div>
@@ -469,7 +469,7 @@ const ApplyForm: React.FC<{ program: InternshipProgram; session: Session; onClos
         <Field label="College / university" icon={Building2} value={form.college} error={errors.college} onChange={set('college')} autoComplete="organization" />
 
         <div>
-          <label htmlFor="qualification" className="block text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Qualification</label>
+          <label htmlFor="qualification" className="block text-[13px] font-semibold text-slate-700 mb-1.5">Qualification</label>
           <div className="relative">
             <GraduationCap className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select id="qualification" value={form.qualification} onChange={set('qualification')} aria-invalid={!!errors.qualification} className={`${inputClass(errors.qualification, true)} appearance-none`}>
@@ -477,22 +477,22 @@ const ApplyForm: React.FC<{ program: InternshipProgram; session: Session; onClos
               {qualifications.map((q) => <option key={q}>{q}</option>)}
             </select>
           </div>
-          {errors.qualification && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.qualification}</p>}
+          {errors.qualification && <p className="mt-1.5 text-xs text-rose-600">{errors.qualification}</p>}
         </div>
 
         <div>
-          <label htmlFor="grad-year" className="block text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Graduation year</label>
+          <label htmlFor="grad-year" className="block text-[13px] font-semibold text-slate-700 mb-1.5">Graduation year</label>
           <select id="grad-year" value={form.graduation_year} onChange={set('graduation_year')} className={`${inputClass()} appearance-none`}>
             {gradYears.map((y) => <option key={y}>{y}</option>)}
           </select>
         </div>
 
         <fieldset>
-          <legend className="block text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mode</legend>
+          <legend className="block text-[13px] font-semibold text-slate-700 mb-1.5">Mode</legend>
           <div className="grid grid-cols-3 gap-1.5">
             {program.modes.map((m) => (
               <label key={m} className={`h-11 rounded-xl border text-sm font-semibold flex items-center justify-center cursor-pointer transition-colors ${
-                form.mode === m ? 'border-transparent text-white' : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400'
+                form.mode === m ? 'border-transparent text-white' : 'border-slate-300 text-slate-700 hover:border-slate-400'
               }`} style={form.mode === m ? { backgroundColor: program.accent } : undefined}>
                 <input type="radio" name="mode" value={m} checked={form.mode === m} onChange={set('mode')} className="sr-only" />
                 {m}
@@ -505,7 +505,7 @@ const ApplyForm: React.FC<{ program: InternshipProgram; session: Session; onClos
           value={form.profile_url} error={errors.profile_url} onChange={set('profile_url')} />
 
         <div className="sm:col-span-2">
-          <label htmlFor="motivation" className="block text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+          <label htmlFor="motivation" className="block text-[13px] font-semibold text-slate-700 mb-1.5">
             Why this track? <span className="font-normal text-slate-400">(optional)</span>
           </label>
           <textarea id="motivation" rows={4} maxLength={1500} value={form.motivation} onChange={set('motivation')}
@@ -514,7 +514,7 @@ const ApplyForm: React.FC<{ program: InternshipProgram; session: Session; onClos
         </div>
 
         <div className="sm:col-span-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
-          <button type="button" onClick={onClose} className="h-11 px-5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <button type="button" onClick={onClose} className="h-11 px-5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
             Cancel
           </button>
           <SubmitButton busy={busy} busyLabel="Submitting…" className="sm:w-auto sm:px-7">
@@ -565,18 +565,18 @@ const Dashboard: React.FC<{
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div className="rounded-[28px] bg-gradient-to-br from-[#EEF5FF] via-white to-[#EAF7FB] dark:from-[#0B1B2B] dark:via-[#0B1B2B] dark:to-[#0B1B2B] border border-[#0A84FF]/10 dark:border-slate-800 text-[#0B1A33] dark:text-white p-6 sm:p-8 relative overflow-hidden shadow-[0_18px_50px_-30px_rgba(11,26,51,0.35)]">
+      <div className="rounded-[28px] bg-gradient-to-br from-[#EAF6FD] via-white to-[#EAF7FB] border border-[#0596D9]/10 text-[#0B1A33] p-6 sm:p-8 relative overflow-hidden shadow-[0_18px_50px_-30px_rgba(11,26,51,0.35)]">
         <div aria-hidden className="absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_60%)]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(11,26,51,0.14) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
         <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <span className="w-14 h-14 rounded-full bg-[#0070E0] text-white flex items-center justify-center font-display font-semibold text-lg shadow-[0_10px_24px_-10px_rgba(0,112,224,0.8)]">{initials}</span>
+            <span className="w-14 h-14 rounded-full bg-[#027DBC] text-white flex items-center justify-center font-display font-semibold text-lg shadow-[0_10px_24px_-10px_rgba(2,125,188,0.8)]">{initials}</span>
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0066D6] dark:text-[#5AB0FF]">Student Portal</div>
-              <h1 className="font-display font-light text-3xl tracking-[-0.04em]">Hi, <span className="font-semibold text-[#0A84FF]">{name.split(' ')[0]}</span></h1>
-              <div className="text-sm text-slate-500 dark:text-slate-400">{user.email}</div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#027DBC]">Student Portal</div>
+              <h1 className="font-display font-light text-3xl tracking-[-0.04em]">Hi, <span className="font-semibold text-[#0596D9]">{name.split(' ')[0]}</span></h1>
+              <div className="text-sm text-slate-500">{user.email}</div>
             </div>
           </div>
-          <button onClick={() => signOut()} className="self-start sm:self-auto h-10 px-5 rounded-full border border-slate-300 dark:border-slate-600 bg-white/70 dark:bg-transparent hover:border-[#0070E0] hover:text-[#0066D6] text-sm font-semibold flex items-center gap-2 cursor-pointer transition">
+          <button onClick={() => signOut()} className="self-start sm:self-auto h-10 px-5 rounded-full border border-slate-300 bg-white/70 hover:border-[#027DBC] hover:text-[#027DBC] text-sm font-semibold flex items-center gap-2 cursor-pointer transition">
             <LogOut className="w-4 h-4" /> Sign out
           </button>
         </div>
@@ -592,13 +592,13 @@ const Dashboard: React.FC<{
       {loadError && <Notice kind="error">{loadError}</Notice>}
 
       <section>
-        <h2 className="font-display font-semibold text-xl tracking-[-0.02em] text-[#0B1A33] dark:text-white mb-4">My applications</h2>
+        <h2 className="font-display font-semibold text-xl tracking-[-0.02em] text-[#0B1A33] mb-4">My applications</h2>
         {apps === null ? (
-          <div className="h-28 rounded-3xl bg-slate-100 dark:bg-[#0B1B2B] animate-pulse" />
+          <div className="h-28 rounded-3xl bg-slate-100 animate-pulse" />
         ) : apps.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
-            <p className="font-semibold text-slate-900 dark:text-white">No applications yet</p>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Pick a track below to apply. It takes about five minutes.</p>
+          <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center">
+            <p className="font-semibold text-slate-900">No applications yet</p>
+            <p className="text-sm text-slate-500 mt-1">Pick a track below to apply. It takes about five minutes.</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -606,14 +606,14 @@ const Dashboard: React.FC<{
               const p = programById(a.program_id)!;
               const Icon = programIcons[a.program_id];
               return (
-                <div key={a.id} className="rounded-[24px] border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B1B2B] p-5 sm:p-6 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.2)] grid sm:grid-cols-[1fr_1.2fr] gap-5 items-center">
+                <div key={a.id} className="rounded-[24px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.2)] grid sm:grid-cols-[1fr_1.2fr] gap-5 items-center">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${p.accent}1f`, color: p.accent }}>
                       <Icon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-semibold text-slate-900 dark:text-white truncate">{p.name}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                      <div className="font-semibold text-slate-900 truncate">{p.name}</div>
+                      <div className="text-xs text-slate-500">
                         {a.mode} · Applied {new Date(a.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </div>
                     </div>
@@ -627,7 +627,7 @@ const Dashboard: React.FC<{
       </section>
 
       <section>
-        <h2 className="font-display font-semibold text-xl tracking-[-0.02em] text-[#0B1A33] dark:text-white mb-4">Apply to a track</h2>
+        <h2 className="font-display font-semibold text-xl tracking-[-0.02em] text-[#0B1A33] mb-4">Apply to a track</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {internshipPrograms.map((p) => {
             const Icon = programIcons[p.id];
@@ -642,15 +642,15 @@ const Dashboard: React.FC<{
                   setSelected(p);
                 }}
                 className={`text-left rounded-2xl border p-4 transition active:scale-[0.98] disabled:active:scale-100 cursor-pointer disabled:cursor-default ${
-                  active ? 'border-transparent ring-2' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                } ${done ? 'opacity-60' : ''} bg-white dark:bg-[#0B1B2B]`}
+                  active ? 'border-transparent ring-2' : 'border-slate-200 hover:border-slate-300'
+                } ${done ? 'opacity-60' : ''} bg-white`}
                 style={active ? ({ ['--tw-ring-color' as string]: p.accent } as React.CSSProperties) : undefined}
               >
                 <span className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${p.accent}1f`, color: p.accent }}>
                   <Icon className="w-4.5 h-4.5" />
                 </span>
-                <div className="mt-3 font-semibold text-sm text-slate-900 dark:text-white">{p.shortName}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{done ? 'Applied ✓' : `${p.durationWeeks} weeks`}</div>
+                <div className="mt-3 font-semibold text-sm text-slate-900">{p.shortName}</div>
+                <div className="text-xs text-slate-500 mt-0.5">{done ? 'Applied ✓' : `${p.durationWeeks} weeks`}</div>
               </button>
             );
           })}
@@ -690,7 +690,7 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({
   if (session && !recoveryMode) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="pt-28 pb-24 min-h-[85vh] bg-[#F6F9FD] dark:bg-[#07121F]">
+        <div className="pt-28 pb-24 min-h-[85vh] bg-[#F4FAFE]">
           <Dashboard session={session} pendingProgram={pendingProgram} onPendingConsumed={onPendingConsumed} onNavigate={onNavigate} />
         </div>
       </MotionConfig>
@@ -701,26 +701,26 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="pt-20 min-h-screen grid lg:grid-cols-2 bg-white dark:bg-[#07121F]">
-        <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EEF5FF] via-[#F6FAFF] to-[#EAF7FB] dark:from-[#0B1B2B] dark:via-[#0B1B2B] dark:to-[#07121F] text-[#0B1A33] dark:text-white p-12 xl:p-16 border-r border-slate-100 dark:border-slate-800">
+      <div className="pt-20 min-h-screen grid lg:grid-cols-2 bg-white">
+        <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EAF6FD] via-[#F5FBFF] to-[#EAF7FB] text-[#0B1A33] p-12 xl:p-16 border-r border-slate-100">
           <div aria-hidden className="absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_65%)]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(11,26,51,0.14) 1px, transparent 0)', backgroundSize: '22px 22px' }} />
-          <div aria-hidden className="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-[#0A84FF]/10 blur-3xl" />
+          <div aria-hidden className="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-[#0596D9]/10 blur-3xl" />
           <div className="relative">
             <Logo variant="horizontal" size="md" theme="adaptive" />
           </div>
           <div className="relative max-w-md">
-            <span className="text-[11px] uppercase tracking-[0.32em] text-[#0B1A33] dark:text-slate-300 font-semibold">Student Portal</span>
+            <span className="text-[11px] uppercase tracking-[0.32em] text-[#0B1A33] font-semibold">Student Portal</span>
             <h2 className="mt-5 font-display font-light text-5xl xl:text-[3.5rem] tracking-[-0.055em] leading-[1]">
               Your internship,
               <br />
-              in <span className="font-semibold text-[#0A84FF]">one place.</span>
+              in <span className="font-semibold text-[#0596D9]">one place.</span>
             </h2>
             <ul className="mt-8 space-y-4">
               {internshipPrograms.map((p) => {
                 const Icon = programIcons[p.id];
                 return (
-                  <li key={p.id} className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
-                    <span className="w-10 h-10 rounded-full flex items-center justify-center bg-white dark:bg-white/[0.07] border border-slate-200/80 dark:border-white/10 shadow-sm" style={{ color: p.accent }}>
+                  <li key={p.id} className="flex items-center gap-3 text-slate-700">
+                    <span className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-slate-200/80 shadow-sm" style={{ color: p.accent }}>
                       <Icon className="w-4.5 h-4.5" />
                     </span>
                     <span className="text-sm">{p.name}</span>
@@ -729,7 +729,7 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({
               })}
             </ul>
           </div>
-          <div className="relative flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div className="relative flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
             Verified email sign-in · your data is visible only to you and our admissions team
           </div>
@@ -749,7 +749,7 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({
             </div>
           )}
           {recoveryMode ? <SetNewPassword onDone={onRecoveryDone} /> : <AuthCard onNavigate={onNavigate} />}
-          <button onClick={() => onNavigate('internships')} className="mt-10 text-sm font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 cursor-pointer">
+          <button onClick={() => onNavigate('internships')} className="mt-10 text-sm font-semibold text-slate-500 hover:text-slate-900 inline-flex items-center gap-1.5 cursor-pointer">
             <ArrowLeft className="w-4 h-4" /> Explore internship programs
           </button>
         </main>

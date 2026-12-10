@@ -57,7 +57,7 @@ export const projectsData: ProjectItem[] = [
       'Demonstrated 80% reduction in mock order processing time compared to spreadsheet workflows',
       'Architecture benchmarked to handle 25,000+ daily SKU inventory transactions with <50ms query latency'
     ],
-    accentColor: '#0A84FF'
+    accentColor: '#0596D9'
   },
   {
     id: 'ab-shop',
@@ -86,7 +86,7 @@ export const projectsData: ProjectItem[] = [
       'Zero layout shift (CLS: 0.00) during rapid image and catalog rendering',
       'Demonstrated 60% faster checkout completion time compared to typical storefront benchmarks'
     ],
-    accentColor: '#00E5FF'
+    accentColor: '#0596D9'
   },
   {
     id: 'ab-schooldesk',

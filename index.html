@@ -4,22 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      (function() {
-        try {
-          var saved = localStorage.getItem('ab_theme');
-          var isDark = saved === 'dark'; // light by default
-          var root = document.documentElement;
-          if (isDark) {
-            root.classList.add('dark');
-            root.setAttribute('data-theme', 'dark');
-            root.style.colorScheme = 'dark';
-          } else {
-            root.classList.remove('dark');
-            root.setAttribute('data-theme', 'light');
-            root.style.colorScheme = 'light';
-          }
-        } catch(e) {}
-      })();
+      // Light-only site: forget any dark-mode preference saved by an older version.
+      try { localStorage.removeItem('ab_theme'); } catch (e) {}
     </script>
     <title>AB TechSol | Custom Website Development, Web Apps &amp; Software Solutions</title>
     <meta
@@ -227,7 +213,7 @@
       }
     </script>
   </head>
-  <body class="bg-white text-[#0B1A33] dark:bg-[#07121F] dark:text-[#F8FAFC] antialiased selection:bg-[#0A84FF]/20 selection:text-[#0A84FF]">
+  <body class="bg-white text-[#0B1A33] antialiased selection:bg-[#0596D9]/20 selection:text-[#0596D9]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

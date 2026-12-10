@@ -1,31 +1,34 @@
 # AB TechSol design system
 
-Light, editorial, airy. White pages, navy ink, one blue accent. Reference implementation:
+Light, editorial, airy, in the spirit of dheecodinglab.com but in sky blue. White pages, navy ink, one sky accent, a dark navy footer. Reference implementation:
 `src/components/views/InternshipsView.tsx`. Shared pieces live in `src/components/common/ui.tsx`. Use them; don't re-create them.
 
 ## Foundations
 - **Font:** Outfit everywhere (already global via `font-sans` / `font-display`). Use `font-mono` only for real code snippets.
-- **Colour:**
+- **Colour:** sky blue. Every shade was checked for WCAG contrast on white.
   - Ink (headings, strong text): `#0B1A33` (`ink` helper).
   - Body text: `text-slate-600` (`body` helper). Muted text: `slate-500`.
-  - Accent: `#0A84FF`, for large text, icons, dots and dashes only.
-  - Small accent text: `#0066D6`.
-  - Button fills: `#0070E0`, hover `#005FC0`, so white text passes WCAG AA.
-  - Never put white small text on `#0A84FF`.
+  - Sky, decoration only (hairlines, dots, dashes, progress bars): `#0EA5E9`.
+  - Accent for large text (≥24px) and icons: `#0596D9` (3.3:1).
+  - Small accent text, links and button fills: `#027DBC` (4.5:1). Button hover: `#0369A1`.
+  - Tints: `#F0F9FF` and `#F5FBFF` for surfaces, `#E0F2FE` and `#BAE6FD` for borders.
+  - On the navy footer, headings and accents are `#38BDF8`.
+  - Never put white small text on `#0EA5E9` or `#0596D9`.
 - **Backgrounds:**
   - Default page: white.
-  - Alternate bands: `sectionAlt` (`#F6F9FD`).
-  - Highlight panels: `tintPanel` (soft blue gradient).
-  - No dark sections, no dark hero.
-  - The one saturated block allowed is a blue gradient CTA card (`from-[#0A84FF] to-[#0057C2]`, white text).
-- **Dark mode:** light is the default. Keep `dark:` variants on surfaces and text so the toggle still works, but design for light.
+  - Alternate bands: `sectionAlt`.
+  - Highlight panels: `tintPanel` (soft sky gradient), often with a `Skyline` drawing along the bottom.
+  - No dark sections, except the footer (navy `#07111F`).
+  - The one saturated block allowed is a sky gradient CTA card (`from-[#0EA5E9] to-[#0369A1]`, white text).
+- **Light only.** The site has no dark mode (owner's decision). Never add `dark:` classes or a theme toggle.
 
 ## Type
 - **Hero / display:**
   - `DisplayTitle`: `font-light`, `tracking-[-0.055em]`, `leading-[1]`, with one bold blue phrase (the `accent` prop).
   - Hero sizes: `text-[2.9rem] sm:text-[4rem] lg:text-[4.6rem]`.
 - **Section titles:**
-  - `BraceTitle`: `{ OUR SERVICES }` in uppercase bold, with blue braces and the key word in blue.
+  - `BraceTitle`: `{ OUR SERVICES }` in uppercase bold, with sky braces and the key word in sky.
+  - `LinedTitle`: `PRO|GRAMS` with the first part in sky and hairlines on both sides, for a section's main list.
   - Optional strapline (`sub`) in tiny uppercase, built from `Sep` and `Hi` (for example `6 SERVICES | 1 TEAM — HI(SHIP FAST) | INDIA & GLOBAL`).
 - **Big statement headlines** (a section that is one statement): `font-bold`, `tracking-[-0.045em]`, `leading-[1.02]`, one blue word.
 - **Eyebrows:** `Eyebrow` with words, giving `LEARN • BUILD • SHIP` (uppercase, `tracking-[0.32em]`, blue dots). Replace old mono/cyan eyebrows with this.
@@ -34,7 +37,7 @@ Light, editorial, airy. White pages, navy ink, one blue accent. Reference implem
 
 ## Components
 - **Buttons:**
-  - Primary: `btnPrimary` (pill, `#0070E0`). Secondary: `btnOutline` (pill, blue outline).
+  - Primary: `btnPrimary` (pill, `#027DBC`). Secondary: `btnOutline` (pill, sky outline).
   - One primary per group.
   - Arrow icon (`ArrowRight w-4 h-4`) on forward actions.
 - **Cards:**
@@ -44,7 +47,9 @@ Light, editorial, airy. White pages, navy ink, one blue accent. Reference implem
   - lucide only.
   - Outlined blue circles (`IconCircle`) for feature lists.
   - Two-line labels via `IconLabel`: dark top line, blue bottom line.
-- **Stats:** uppercase two-line label above a solid `#0070E0` box with white number (`rounded-xl px-4 py-1.5 font-semibold text-2xl`), inside a `tintPanel` with vertical hairline separators.
+- **Stats:** `StatBox` (uppercase two-line label above a solid `#027DBC` box with a white number), inside a `tintPanel` with vertical hairline separators. Only use numbers that are true; derive them from `src/data` where possible.
+- **Carousels:** `Carousel` (scroll-snap row with round sky arrow buttons and a progress bar). The arrows appear only when the row overflows. Use it for card rows that can grow: programs, projects, testimonials, blog posts.
+- **Skyline:** a decorative line-art city drawn along the bottom of bands and CTAs (`text-[#BAE6FD]` or `#7DD3FC`).
 - **Chips/tags:** `rounded-full px-2.5 py-0.5 text-[12px] border border-slate-200 text-slate-600`.
 - **Inputs:** `rounded-xl` with a slate-300 border and blue focus ring. Keep the existing `inputClass` from `common/Form.tsx`.
 - **FAQ:** `details` cards, with a `Plus` icon in a 32px circle that rotates 45° when open.
@@ -55,8 +60,11 @@ Light, editorial, airy. White pages, navy ink, one blue accent. Reference implem
 ## Layout & motion
 - **Spacing:** container `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`; sections `py-24 lg:py-28`; the hero clears the fixed 80px nav (`pt-28 lg:pt-36`).
 - **Grids** collapse to one column on phones. Use `grid-cols-1` explicitly so long words can't widen the grid. No horizontal page overflow at 360px.
-- **Motion:**
-  - Wrap section headings and cards in `Reveal` (spring, no bounce, once).
+- **Motion (Dhee-like, but our own):**
+  - Wrap section headings and cards in `Reveal` (spring, no bounce, once). Stagger card grids with `delay={i * 0.06}`.
+  - Built into the kit, free to use: `BraceTitle` braces slide in, `LinedTitle` hairlines grow, `StatBox`/`CountUp` numbers count up, `Skyline` buildings rise.
+  - Hover: cards lift (`hoverLift`), icon tiles may scale 1.05 or rotate a few degrees. Keep it subtle.
+  - A logo/tech marquee may loop, but it must pause on hover and stop under reduced motion.
   - Press feedback: `active:scale-[0.97]`.
   - The root `MotionConfig reducedMotion="user"` handles reduced motion.
   - No looping decorative animation.

@@ -10,6 +10,7 @@ import {
   Scale, 
   Factory 
 } from 'lucide-react';
+import { AccentDash, BraceTitle, Hi, IconCircle, Reveal, Sep, card, hoverLift, ink } from '../common/ui';
 
 export const IndustriesSection: React.FC = () => {
   const industries = [
@@ -61,42 +62,33 @@ export const IndustriesSection: React.FC = () => {
   ];
 
   return (
-    <section id="industries-section" className="py-24 bg-white dark:bg-[#07121F] transition-colors">
+    <section id="industries-section" className="py-24 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#0A84FF] font-mono font-semibold block mb-2">
-            Sector Experience
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-            Industries We Support
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            We adapt our engineering frameworks to the practical compliance, workflow, and customer interface requirements of your specific sector.
-          </p>
-        </div>
+        <BraceTitle
+          accent="Industries"
+          tail="We Support"
+          sub={
+            <>
+              {industries.length} sectors
+              <Sep />
+              Shaped around <Hi>your workflows</Hi>
+              <Sep />
+              Startups to factories
+            </>
+          }
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((ind, idx) => {
-            const Icon = ind.icon;
-            return (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1B2B] border border-slate-200/80 dark:border-slate-800 hover:border-[#0A84FF]/60 dark:hover:border-[#0A84FF]/60 shadow-sm transition-all"
-              >
-                <div className="flex items-center gap-3.5 mb-3">
-                  <div className="p-2.5 rounded-lg bg-[#0A84FF]/10 text-[#0A84FF]">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold font-display text-slate-900 dark:text-white">
-                    {ind.title}
-                  </h3>
-                </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {ind.focus}
-                </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {industries.map((ind, idx) => (
+            <Reveal key={ind.title} delay={idx * 0.05} className="h-full">
+              <div className={`h-full p-6 sm:p-7 ${card} ${hoverLift}`}>
+                <IconCircle icon={ind.icon} size="md" />
+                <h3 className={`mt-5 font-display font-semibold text-[18px] leading-snug ${ink}`}>{ind.title}</h3>
+                <AccentDash className="mt-3" />
+                <p className="mt-3 text-[15px] text-slate-600 leading-relaxed">{ind.focus}</p>
               </div>
-            );
-          })}
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

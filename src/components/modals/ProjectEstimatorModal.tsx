@@ -1,17 +1,9 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  ArrowRight, 
-  ArrowLeft, 
-  Check, 
-  Calculator, 
-  CheckCircle2, 
-  Layers, 
-  Clock, 
-  ShieldCheck,
-  Send
-} from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Calculator, CheckCircle2, Info, Send } from 'lucide-react';
 import { EnquirySubmission } from '../../types';
+import { btnOutline, btnPrimary, IconCircle, ink } from '../common/ui';
+import { inputClass, SubmitButton } from '../common/Form';
+import { ModalSheet } from './ModalSheet';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;
@@ -19,21 +11,112 @@ interface ProjectEstimatorModalProps {
   onSubmitEnquiry: (enquiry: Partial<EnquirySubmission>) => void;
 }
 
-export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
-  isOpen,
-  onClose,
-  onSubmitEnquiry,
-}) => {
+const projectTypes = [
+  'Website Development',
+  'Web Application',
+  'Mobile App (Android/iOS)',
+  'Custom Software & ERP',
+  'AI & Automation Solution',
+  'UI/UX Design & Prototyping',
+  'Cloud Architecture & DevOps',
+];
+
+const businessTypes = [
+  'Early-Stage Startup / Founder',
+  'Small or Medium Business (SME)',
+  'Established Enterprise',
+  'Educational Institution / School',
+  'Healthcare / Medical Clinic',
+  'Retail / E-Commerce Brand',
+  'FPO / Agricultural Enterprise',
+];
+
+const screenScales = [
+  'Single Page / Landing (1-3 Views)',
+  'Standard System (4-8 Views)',
+  'Comprehensive Portal (9-18 Views)',
+  'Complex Multi-Role Platform (18+ Views)',
+];
+
+const featureOptions = [
+  'User Authentication & Roles (RBAC)',
+  'Payment Gateway Integration (UPI / Cards)',
+  'Custom Database & API Architecture',
+  'AI / Computer Vision / Machine Learning',
+  'Real-Time WebSocket Sync / Alerts',
+  'Headless CMS for Content Editing',
+  'Automated PDF Report / Invoicing Engine',
+  'Multi-Warehouse Inventory Tracking',
+  'Mobile Responsive Optimization',
+  'Automated Daily Cloud Backups',
+];
+
+const timelineOptions = [
+  'Urgent Priority (3 to 5 Weeks)',
+  'Standard Pace (6 to 10 Weeks)',
+  'Flexible Phased Milestones (2 to 4 Months)',
+];
+
+const budgetOptions = [
+  'Starter Scope Tier',
+  'Business Application Tier',
+  'Professional / Custom Enterprise',
+  'To Be Determined Based on Architecture',
+];
+
+const StepHead: React.FC<{ n: number; title: string; sub: string }> = ({ n, title, sub }) => (
+  <div>
+    <h3 className={`font-display font-semibold text-xl sm:text-[1.4rem] leading-snug tracking-[-0.02em] ${ink}`}>
+      <span className="text-[#027DBC]">{n}.</span> {title}
+    </h3>
+    <p className="mt-1.5 text-sm text-slate-600">{sub}</p>
+  </div>
+);
+
+/** Selectable answer tile: round marker for single choice, square for multi-select. */
+const Option: React.FC<{ selected: boolean; onClick: () => void; multi?: boolean; children: React.ReactNode }> = ({
+  selected,
+  onClick,
+  multi,
+  children,
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={selected}
+    className={`w-full min-h-12 px-4 py-3 rounded-2xl text-left border text-sm font-medium flex items-center justify-between gap-3 active:scale-[0.98] transition cursor-pointer ${
+      selected ? 'bg-[#F0F9FF] border-[#0596D9] text-[#0B1A33]' : 'bg-white border-slate-200 text-slate-700 hover:border-[#BAE6FD] hover:bg-[#F5FBFF]'
+    }`}
+  >
+    <span>{children}</span>
+    <span
+      aria-hidden
+      className={`w-5 h-5 shrink-0 flex items-center justify-center border transition-colors ${multi ? 'rounded-md' : 'rounded-full'} ${
+        selected ? 'bg-[#027DBC] border-[#027DBC] text-white' : 'border-slate-300 bg-white'
+      }`}
+    >
+      {selected && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
+    </span>
+  </button>
+);
+
+const Row: React.FC<{ k: string; children: React.ReactNode }> = ({ k, children }) => (
+  <div className="flex justify-between gap-4">
+    <span className="text-slate-500 shrink-0">{k}</span>
+    <span className={`text-right font-semibold ${ink}`}>{children}</span>
+  </div>
+);
+
+const label = 'block text-[13px] font-semibold text-slate-700 mb-1.5';
+
+export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({ isOpen, onClose, onSubmitEnquiry }) => {
   const [step, setStep] = useState<number>(1);
 
   // Form State
   const [projectType, setProjectType] = useState<string>('Web Application');
   const [businessType, setBusinessType] = useState<string>('Small or Medium Business (SME)');
-  const [screenScale, setScreenScale] = useState<string>('Medium (5 to 10 Views)');
-  const [features, setFeatures] = useState<string[]>([
-    'User Authentication & Roles',
-    'Database & Custom API',
-  ]);
+  const [screenScale, setScreenScale] = useState<string>('Standard System (4-8 Views)');
+  const [features, setFeatures] = useState<string[]>(['User Authentication & Roles (RBAC)', 'Custom Database & API Architecture']);
   const [timeline, setTimeline] = useState<string>('Standard (1 to 2 Months)');
   const [budgetRange, setBudgetRange] = useState<string>('Custom Quote Based on Scope');
 
@@ -46,61 +129,6 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
 
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-
-  if (!isOpen) return null;
-
-  const projectTypes = [
-    'Website Development',
-    'Web Application',
-    'Mobile App (Android/iOS)',
-    'Custom Software & ERP',
-    'AI & Automation Solution',
-    'UI/UX Design & Prototyping',
-    'Cloud Architecture & DevOps',
-  ];
-
-  const businessTypes = [
-    'Early-Stage Startup / Founder',
-    'Small or Medium Business (SME)',
-    'Established Enterprise',
-    'Educational Institution / School',
-    'Healthcare / Medical Clinic',
-    'Retail / E-Commerce Brand',
-    'FPO / Agricultural Enterprise',
-  ];
-
-  const screenScales = [
-    'Single Page / Landing (1-3 Views)',
-    'Standard System (4-8 Views)',
-    'Comprehensive Portal (9-18 Views)',
-    'Complex Multi-Role Platform (18+ Views)',
-  ];
-
-  const featureOptions = [
-    'User Authentication & Roles (RBAC)',
-    'Payment Gateway Integration (UPI / Cards)',
-    'Custom Database & API Architecture',
-    'AI / Computer Vision / Machine Learning',
-    'Real-Time WebSocket Sync / Alerts',
-    'Headless CMS for Content Editing',
-    'Automated PDF Report / Invoicing Engine',
-    'Multi-Warehouse Inventory Tracking',
-    'Mobile Responsive Optimization',
-    'Automated Daily Cloud Backups',
-  ];
-
-  const timelineOptions = [
-    'Urgent Priority (3 to 5 Weeks)',
-    'Standard Pace (6 to 10 Weeks)',
-    'Flexible Phased Milestones (2 to 4 Months)',
-  ];
-
-  const budgetOptions = [
-    'Starter Scope Tier',
-    'Business Application Tier',
-    'Professional / Custom Enterprise',
-    'To Be Determined Based on Architecture',
-  ];
 
   const handleToggleFeature = (feat: string) => {
     if (features.includes(feat)) {
@@ -143,418 +171,286 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
-        {/* Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-[#07121F]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#0A84FF]/10 text-[#0A84FF]">
-              <Calculator className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold font-display text-slate-900 dark:text-white">
-                Interactive Project Estimator
+    <ModalSheet
+      open={isOpen}
+      onClose={onClose}
+      labelledBy="estimator-title"
+      closeLabel="Close project estimator"
+      width="max-w-2xl"
+      header={
+        <>
+          <div className="flex items-center gap-3">
+            <IconCircle icon={Calculator} />
+            <div className="min-w-0">
+              <h2 id="estimator-title" className={`font-display font-semibold text-lg leading-tight ${ink}`}>
+                Project <span className="text-[#027DBC]">estimator</span>
               </h2>
-              <span className="text-[11px] font-mono text-slate-500">
-                Step {step} of 7 &middot; Non-binding architectural scope tool
-              </span>
+              <p className="mt-0.5 text-[12px] text-slate-500">
+                {submitted ? 'Request sent' : `Step ${step} of 7`} · Non-binding scope tool
+              </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="h-1 bg-slate-100 dark:bg-slate-800 w-full">
           <div
-            className="h-full bg-[#0A84FF] transition-all duration-300"
-            style={{ width: `${(step / 7) * 100}%` }}
-          />
-        </div>
-
-        {/* Scrollable Body */}
-        <div className="overflow-y-auto p-6 sm:p-8 flex-1 text-slate-900 dark:text-slate-100">
-          {submitted ? (
-            <div className="py-8 text-center space-y-4">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-                Detailed Quote Request Received
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong>{fullName}</strong>. We have compiled your architectural parameters for <strong>{projectType}</strong>. Our engineering lead will review your specifications and send a tailored proposal to <strong>{email}</strong> within 24 business hours.
-              </p>
-
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 max-w-md mx-auto text-left text-xs space-y-1.5 font-mono">
-                <div><span className="text-slate-400">Project:</span> {projectType}</div>
-                <div><span className="text-slate-400">Scale:</span> {screenScale}</div>
-                <div><span className="text-slate-400">Timeline:</span> {timeline}</div>
-                <div><span className="text-slate-400">Features:</span> {features.length} selected</div>
-              </div>
-
-              <div className="pt-4">
-                <button
-                  onClick={handleReset}
-                  className="px-6 py-2.5 rounded-lg bg-[#0A84FF] text-white text-xs font-semibold hover:bg-[#0070E0] transition-colors"
-                >
-                  Done
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div>
-              {/* Step 1: Project Type */}
-              {step === 1 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      1. What type of digital solution do you need?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Select the primary technology delivery category for your initiative.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    {projectTypes.map((type) => (
-                      <button
-                        key={type}
-                        type="button"
-                        onClick={() => setProjectType(type)}
-                        className={`p-3.5 rounded-xl text-left border text-xs font-semibold transition-all cursor-pointer ${
-                          projectType === type
-                            ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                            : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                        }`}
-                      >
-                        {type}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 2: Business Type */}
-              {step === 2 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      2. What describes your organization or business model?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Helps us recommend compliance standards and system architectural patterns.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    {businessTypes.map((bType) => (
-                      <button
-                        key={bType}
-                        type="button"
-                        onClick={() => setBusinessType(bType)}
-                        className={`p-3.5 rounded-xl text-left border text-xs font-semibold transition-all cursor-pointer ${
-                          businessType === bType
-                            ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                            : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                        }`}
-                      >
-                        {bType}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 3: Scope Scale */}
-              {step === 3 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      3. Approximate number of screens or user views?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Gives us an estimate of frontend component density and state management complexity.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 pt-2">
-                    {screenScales.map((scale) => (
-                      <button
-                        key={scale}
-                        type="button"
-                        onClick={() => setScreenScale(scale)}
-                        className={`w-full p-4 rounded-xl text-left border text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${
-                          screenScale === scale
-                            ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                            : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                        }`}
-                      >
-                        <span>{scale}</span>
-                        {screenScale === scale && <Check className="w-4 h-4 text-[#0A84FF]" />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 4: Required Features */}
-              {step === 4 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      4. What key technical features do you require?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Select all modules that apply to your system architecture.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                    {featureOptions.map((feat) => {
-                      const isSelected = features.includes(feat);
-                      return (
-                        <button
-                          key={feat}
-                          type="button"
-                          onClick={() => handleToggleFeature(feat)}
-                          className={`p-3 rounded-xl text-left border text-xs font-medium transition-all cursor-pointer flex items-center justify-between ${
-                            isSelected
-                              ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                              : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                          }`}
-                        >
-                          <span className="pr-2">{feat}</span>
-                          <span
-                            className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                              isSelected
-                                ? 'bg-[#0A84FF] border-[#0A84FF] text-white'
-                                : 'border-slate-300 dark:border-slate-600'
-                            }`}
-                          >
-                            {isSelected && <Check className="w-3 h-3" />}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 5: Timeline */}
-              {step === 5 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      5. What is your preferred delivery timeline?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Enables proper sprint team sizing and staging milestone allocation.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 pt-2">
-                    {timelineOptions.map((tOpt) => (
-                      <button
-                        key={tOpt}
-                        type="button"
-                        onClick={() => setTimeline(tOpt)}
-                        className={`w-full p-4 rounded-xl text-left border text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${
-                          timeline === tOpt
-                            ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                            : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                        }`}
-                      >
-                        <span>{tOpt}</span>
-                        {timeline === tOpt && <Check className="w-4 h-4 text-[#0A84FF]" />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 6: Budget Range & Non-Binding Notice */}
-              {step === 6 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      6. What budget bracket are you considering?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Allows us to architect appropriate technology trade-offs without over-engineering.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 pt-2">
-                    {budgetOptions.map((bOpt) => (
-                      <button
-                        key={bOpt}
-                        type="button"
-                        onClick={() => setBudgetRange(bOpt)}
-                        className={`w-full p-3.5 rounded-xl text-left border text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${
-                          budgetRange === bOpt
-                            ? 'bg-[#0A84FF]/10 border-[#0A84FF] text-[#0A84FF] dark:text-[#00E5FF]'
-                            : 'bg-white dark:bg-[#0B1B2B] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
-                        }`}
-                      >
-                        <span>{bOpt}</span>
-                        {budgetRange === bOpt && <Check className="w-4 h-4 text-[#0A84FF]" />}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/40 text-[11px] text-amber-900 dark:text-amber-300">
-                    <strong>Transparency Notice:</strong> This estimator generates non-binding scope parameters. Final itemized pricing is provided only after requirements confirmation.
-                  </div>
-                </div>
-              )}
-
-              {/* Step 7: Contact Information */}
-              {step === 7 && (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-bold font-display text-slate-900 dark:text-white">
-                      7. Where should we send your detailed technical scope estimate?
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Our lead engineer will compile an itemized scope and proposal document.
-                    </p>
-                  </div>
-
-                  {/* Summary Recap Box */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800 text-xs space-y-1 font-mono">
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Solution:</span>
-                      <span className="text-slate-900 dark:text-white font-bold">{projectType}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Scope:</span>
-                      <span className="text-slate-700 dark:text-slate-300">{screenScale}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Modules:</span>
-                      <span className="text-[#0A84FF]">{features.length} selected</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-[#0A84FF]"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                        Work Email *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="john@company.com"
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-[#0A84FF]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                        Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-[#0A84FF]"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                        Company Name
-                      </label>
-                      <input
-                        type="text"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Acme Technologies"
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-[#0A84FF]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                      Additional Project Context (Optional)
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Any specific third-party APIs, legacy databases, or special features..."
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-[#0A84FF]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Compiling Scope Package...</span>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Request Detailed Itemized Quote</span>
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Modal Navigation Footer */}
-        {!submitted && (
-          <div className="sticky bottom-0 z-20 px-6 py-4 bg-slate-50 dark:bg-[#081524] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            className="absolute inset-x-0 -bottom-px h-1 bg-slate-100"
+            role="progressbar"
+            aria-label="Estimator progress"
+            aria-valuemin={1}
+            aria-valuemax={7}
+            aria-valuenow={step}
+          >
+            <div className="h-full rounded-r-full bg-[#0EA5E9] transition-[width] duration-300" style={{ width: `${submitted ? 100 : (step / 7) * 100}%` }} />
+          </div>
+        </>
+      }
+      footer={
+        !submitted && (
+          <div className="flex items-center justify-between gap-3">
             <button
+              type="button"
               onClick={() => setStep(Math.max(1, step - 1))}
               disabled={step === 1}
-              className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors flex items-center gap-1.5"
+              className={`${btnOutline} disabled:opacity-30 disabled:pointer-events-none`}
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back</span>
+              <ArrowLeft className="w-4 h-4" /> Back
             </button>
-
             {step < 7 && (
-              <button
-                onClick={() => setStep(Math.min(7, step + 1))}
-                className="px-5 py-2 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold shadow transition-all flex items-center gap-1.5 cursor-pointer"
-              >
-                <span>Continue</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+              <button type="button" onClick={() => setStep(Math.min(7, step + 1))} className={btnPrimary}>
+                Continue <ArrowRight className="w-4 h-4" />
               </button>
             )}
           </div>
-        )}
-      </div>
-    </div>
+        )
+      }
+    >
+      {submitted ? (
+        <div className="py-4 text-center">
+          <span className="mx-auto w-16 h-16 rounded-full border border-[#0596D9]/35 bg-[#F0F9FF] text-[#0596D9] flex items-center justify-center">
+            <CheckCircle2 className="w-8 h-8" />
+          </span>
+          <h3 className={`mt-5 font-display font-semibold text-2xl sm:text-[1.75rem] tracking-[-0.03em] ${ink}`}>
+            Quote request <span className="text-[#0596D9]">received</span>
+          </h3>
+          <p className="mt-3 text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+            Thank you, <strong className={ink}>{fullName}</strong>. We have compiled your parameters for <strong className={ink}>{projectType}</strong>. Our
+            engineering lead will review your specifications and send a tailored proposal to <strong className={ink}>{email}</strong> within 24 business hours.
+          </p>
+
+          <div className="mt-6 p-4 rounded-[20px] bg-[#F5FBFF] border border-[#E0F2FE] max-w-md mx-auto text-left text-[13px] space-y-2">
+            <Row k="Project">{projectType}</Row>
+            <Row k="Scale">{screenScale}</Row>
+            <Row k="Timeline">{timeline}</Row>
+            <Row k="Features">{features.length} selected</Row>
+          </div>
+
+          <button type="button" onClick={handleReset} className={`${btnPrimary} mt-7`}>
+            Done
+          </button>
+        </div>
+      ) : (
+        <div>
+          {/* Step 1: Project Type */}
+          {step === 1 && (
+            <div className="space-y-5">
+              <StepHead n={1} title="What type of digital solution do you need?" sub="Select the primary technology delivery category for your initiative." />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {projectTypes.map((type) => (
+                  <Option key={type} selected={projectType === type} onClick={() => setProjectType(type)}>
+                    {type}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Business Type */}
+          {step === 2 && (
+            <div className="space-y-5">
+              <StepHead
+                n={2}
+                title="What describes your organization or business model?"
+                sub="Helps us recommend compliance standards and system architectural patterns."
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {businessTypes.map((bType) => (
+                  <Option key={bType} selected={businessType === bType} onClick={() => setBusinessType(bType)}>
+                    {bType}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Scope Scale */}
+          {step === 3 && (
+            <div className="space-y-5">
+              <StepHead
+                n={3}
+                title="Approximate number of screens or user views?"
+                sub="Gives us an estimate of frontend component density and state management complexity."
+              />
+              <div className="space-y-2.5">
+                {screenScales.map((scale) => (
+                  <Option key={scale} selected={screenScale === scale} onClick={() => setScreenScale(scale)}>
+                    {scale}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Required Features */}
+          {step === 4 && (
+            <div className="space-y-5">
+              <StepHead n={4} title="What key technical features do you require?" sub="Select all modules that apply to your system architecture." />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {featureOptions.map((feat) => (
+                  <Option key={feat} multi selected={features.includes(feat)} onClick={() => handleToggleFeature(feat)}>
+                    {feat}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 5: Timeline */}
+          {step === 5 && (
+            <div className="space-y-5">
+              <StepHead n={5} title="What is your preferred delivery timeline?" sub="Enables proper sprint team sizing and staging milestone allocation." />
+              <div className="space-y-2.5">
+                {timelineOptions.map((tOpt) => (
+                  <Option key={tOpt} selected={timeline === tOpt} onClick={() => setTimeline(tOpt)}>
+                    {tOpt}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 6: Budget Range & Non-Binding Notice */}
+          {step === 6 && (
+            <div className="space-y-5">
+              <StepHead
+                n={6}
+                title="What budget bracket are you considering?"
+                sub="Allows us to architect appropriate technology trade-offs without over-engineering."
+              />
+              <div className="space-y-2.5">
+                {budgetOptions.map((bOpt) => (
+                  <Option key={bOpt} selected={budgetRange === bOpt} onClick={() => setBudgetRange(bOpt)}>
+                    {bOpt}
+                  </Option>
+                ))}
+              </div>
+              <div className="flex items-start gap-2.5 p-4 rounded-[20px] bg-[#F5FBFF] border border-[#E0F2FE] text-[13px] text-slate-700 leading-relaxed">
+                <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#0596D9]" />
+                <p>
+                  <strong className={ink}>Transparency notice:</strong> This estimator generates non-binding scope parameters. Final itemized pricing is
+                  provided only after requirements confirmation.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Step 7: Contact Information */}
+          {step === 7 && (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <StepHead
+                n={7}
+                title="Where should we send your detailed technical scope estimate?"
+                sub="Our lead engineer will compile an itemized scope and proposal document."
+              />
+
+              {/* Summary Recap Box */}
+              <div className="p-4 rounded-[20px] bg-[#F5FBFF] border border-[#E0F2FE] text-[13px] space-y-2">
+                <Row k="Solution">{projectType}</Row>
+                <Row k="Scope">{screenScale}</Row>
+                <Row k="Modules">
+                  <span className="text-[#027DBC]">{features.length} selected</span>
+                </Row>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="est-name" className={label}>
+                    Full Name *
+                  </label>
+                  <input
+                    id="est-name"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="John Doe"
+                    className={inputClass()}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="est-email" className={label}>
+                    Work Email *
+                  </label>
+                  <input
+                    id="est-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="john@company.com"
+                    className={inputClass()}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="est-phone" className={label}>
+                    Phone Number
+                  </label>
+                  <input
+                    id="est-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98765 43210"
+                    className={inputClass()}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="est-company" className={label}>
+                    Company Name
+                  </label>
+                  <input
+                    id="est-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Acme Technologies"
+                    className={inputClass()}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="est-notes" className={label}>
+                  Additional Project Context (Optional)
+                </label>
+                <textarea
+                  id="est-notes"
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Any specific third-party APIs, legacy databases, or special features..."
+                  className={`${inputClass()} h-auto py-2.5 resize-y`}
+                />
+              </div>
+
+              <SubmitButton busy={isSubmitting} busyLabel="Compiling scope package…">
+                <Send className="w-4 h-4" />
+                <span>Request Detailed Itemized Quote</span>
+              </SubmitButton>
+            </form>
+          )}
+        </div>
+      )}
+    </ModalSheet>
   );
 };

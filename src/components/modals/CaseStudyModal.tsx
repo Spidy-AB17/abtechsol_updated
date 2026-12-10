@@ -1,16 +1,8 @@
 import React from 'react';
 import { ProjectItem } from '../../types';
-import { 
-  X, 
-  ArrowRight, 
-  CheckCircle2, 
-  Layers, 
-  Cpu, 
-  ShieldCheck, 
-  ExternalLink,
-  Target,
-  Sparkles
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, MousePointerClick, ShieldCheck, Target } from 'lucide-react';
+import { AccentDash, btnOutline, btnPrimary, IconCircle, ink } from '../common/ui';
+import { ModalSheet, sheetLabel } from './ModalSheet';
 
 interface CaseStudyModalProps {
   project: ProjectItem | null;
@@ -18,171 +10,132 @@ interface CaseStudyModalProps {
   onStartProject: (projectType?: string) => void;
 }
 
-export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
-  project,
-  onClose,
-  onStartProject,
-}) => {
-  if (!project) return null;
+const chip = 'rounded-full px-2.5 py-0.5 text-[12px] border border-slate-200 text-slate-600 bg-white';
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
-        {/* Sticky Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-[#07121F]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-[#0A84FF] font-semibold uppercase tracking-wider">
-              Engineering Case Study &middot; {project.industry}
-            </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#00E5FF] border border-slate-200 dark:border-slate-700">
-              {project.badge}
-            </span>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose, onStartProject }) => (
+  <ModalSheet
+    open={!!project}
+    onClose={onClose}
+    labelledBy="case-study-title"
+    closeLabel="Close case study"
+    width="max-w-4xl"
+    header={
+      project && (
+        <div className="pt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className={sheetLabel}>Case study · {project.industry}</p>
+          <span className="rounded-full px-2.5 py-0.5 text-[12px] font-medium border border-[#BAE6FD] bg-[#F0F9FF] text-[#027DBC]">{project.badge}</span>
         </div>
-
-        {/* Scrollable Content */}
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-8 text-slate-900 dark:text-slate-100">
-          {/* Title Area */}
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-              {project.name} &mdash; {project.type}
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              {project.summary}
-            </p>
-          </div>
-
-          {/* Business Challenge */}
-          <div className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B1B2B] border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-xs uppercase tracking-wider font-mono mb-2">
-              <Target className="w-4 h-4 text-[#0A84FF]" />
-              <span>Business Context & Operational Challenge</span>
+      )
+    }
+    footer={
+      project && (
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="hidden sm:block text-[13px] text-slate-600">Want something similar built for your business?</p>
+          <div className="flex gap-3">
+            <div className="hidden sm:block">
+              <button type="button" onClick={onClose} className={btnOutline}>
+                Close
+              </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              {project.clientChallenge}
-            </p>
-          </div>
-
-          {/* Project Goals */}
-          <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 font-semibold">
-              Core Engineering Objectives
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {project.goals.map((goal, idx) => (
-                <div
-                  key={idx}
-                  className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#081524] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                  <span>{goal}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Architecture & UX Strategy */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0A84FF] font-semibold block mb-2">
-                System Architecture
-              </span>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {project.architecture}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl bg-white dark:bg-[#07121F] border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#00E5FF] font-semibold block mb-2">
-                UX & Interaction Strategy
-              </span>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {project.uxStrategy}
-              </p>
-            </div>
-          </div>
-
-          {/* Technologies Used */}
-          <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 font-semibold">
-              Verified Tech Stack
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((t, idx) => (
-                <span
-                  key={idx}
-                  className="text-xs font-mono px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Development Highlights */}
-          <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 font-semibold">
-              Key Engineering Milestones
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-              {project.developmentHighlights.map((hl, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0A84FF] shrink-0 mt-1.5" />
-                  <span>{hl}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Verified Outcomes */}
-          <div className="p-5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold mb-3 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Verified Test Outcomes & Benchmark Results</span>
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-emerald-900/90 dark:text-emerald-300/90">
-              {project.outcomes.map((out, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                  <span>{out}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Footer CTA */}
-        <div className="sticky bottom-0 z-20 px-6 py-4 bg-slate-50 dark:bg-[#081524] border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">
-            Looking to engineer a similar solution for your business?
-          </div>
-          <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
-              onClick={onClose}
-              className="w-full sm:w-auto px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              Close
-            </button>
-            <button
+              type="button"
               onClick={() => {
                 onClose();
                 onStartProject(project.name);
               }}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#0A84FF] hover:bg-[#0070E0] text-white text-xs font-semibold shadow transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+              className={`${btnPrimary} w-full sm:w-auto`}
             >
-              <span>Build Something Similar</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Build something similar <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
+      )
+    }
+  >
+    {project && (
+      <div className="space-y-9">
+        <div>
+          <h2 id="case-study-title" className={`font-display font-semibold text-[1.75rem] sm:text-[2.2rem] leading-[1.1] tracking-[-0.035em] ${ink}`}>
+            {project.name}
+            <span className="block mt-1 text-[1.5rem] sm:text-[1.75rem] text-[#0596D9]">{project.type}</span>
+          </h2>
+          <AccentDash />
+          <p className="mt-4 text-[15px] sm:text-base text-slate-600 leading-relaxed">{project.summary}</p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 p-5 sm:p-6 rounded-[20px] bg-[#F5FBFF] border border-[#E0F2FE]">
+          <IconCircle icon={Target} />
+          <div className="min-w-0">
+            <h3 className={sheetLabel}>Business context &amp; challenge</h3>
+            <p className="mt-2 text-sm text-slate-700 leading-relaxed">{project.clientChallenge}</p>
+          </div>
+        </div>
+
+        <section>
+          <h3 className={`${sheetLabel} mb-3`}>Engineering objectives</h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {project.goals.map((goal) => (
+              <li key={goal} className="p-3.5 rounded-2xl bg-white border border-slate-200 text-sm text-slate-700 flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0596D9] shrink-0 mt-0.5" />
+                <span>{goal}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {(
+            [
+              [Layers, 'System architecture', project.architecture],
+              [MousePointerClick, 'UX & interaction strategy', project.uxStrategy],
+            ] as const
+          ).map(([Icon, title, text]) => (
+            <section key={title} className="p-5 rounded-[20px] bg-white border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(11,26,51,0.2)]">
+              <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#027DBC]">
+                <Icon className="w-4 h-4 text-[#0596D9]" /> {title}
+              </h3>
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{text}</p>
+            </section>
+          ))}
+        </div>
+
+        <section>
+          <h3 className={`${sheetLabel} mb-3`}>Tech stack</h3>
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.map((t) => (
+              <span key={t} className={chip}>
+                {t}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3 className={`${sheetLabel} mb-3`}>Key engineering milestones</h3>
+          <ul className="space-y-2.5 text-sm text-slate-700">
+            {project.developmentHighlights.map((hl) => (
+              <li key={hl} className="flex items-start gap-2.5">
+                <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] shrink-0 mt-2" />
+                <span>{hl}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="p-5 sm:p-6 rounded-[20px] bg-gradient-to-br from-[#EAF6FD] via-[#F5FBFF] to-[#EAF7FB] border border-[#0596D9]/15">
+          <h3 className="flex items-center gap-2 mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#027DBC]">
+            <ShieldCheck className="w-4 h-4 text-[#0596D9]" /> Test outcomes &amp; results
+          </h3>
+          <ul className="space-y-2.5 text-sm text-slate-700">
+            {project.outcomes.map((out) => (
+              <li key={out} className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0596D9] shrink-0 mt-0.5" />
+                <span>{out}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </div>
-  );
-};
+    )}
+  </ModalSheet>
+);

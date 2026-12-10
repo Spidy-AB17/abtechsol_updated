@@ -16,7 +16,6 @@ import { Footer } from './components/layout/Footer';
 
 // Homepage Sections
 import { HeroSection } from './components/home/HeroSection';
-import { TrustStrip } from './components/home/TrustStrip';
 import { AboutPreview } from './components/home/AboutPreview';
 import { ServicesSection } from './components/home/ServicesSection';
 import { SolutionsSection } from './components/home/SolutionsSection';
@@ -27,7 +26,8 @@ import { TechStackSection } from './components/home/TechStackSection';
 import { IndustriesSection } from './components/home/IndustriesSection';
 import { FAQSection } from './components/home/FAQSection';
 import { FinalCTA } from './components/home/FinalCTA';
-import { InternshipsTeaser } from './components/home/InternshipsTeaser';
+import { ProgramsSection } from './components/home/ProgramsSection';
+import { StatsBand } from './components/home/StatsBand';
 
 // Dedicated Views
 import { AboutView } from './components/views/AboutView';
@@ -52,6 +52,8 @@ import { ProjectEstimatorModal } from './components/modals/ProjectEstimatorModal
 
 // Common
 import { WhatsAppButton } from './components/common/WhatsAppButton';
+import { WelcomePopup } from './components/common/WelcomePopup';
+import { ScrollProgress } from './components/common/ScrollProgress';
 
 // Auth (Supabase) & Direct Email Service
 import { isAdminUser, signOut } from './services/authService';
@@ -69,51 +71,33 @@ import {
   getDeletedEnquiryIds,
 } from './services/supabaseClient';
 
-// Helper to guarantee consistent dark theme application across the entire document
-const applyThemeToDOM = (isDark: boolean) => {
-  const root = document.documentElement;
-  const body = document.body;
-  if (isDark) {
-    root.classList.add('dark');
-    root.setAttribute('data-theme', 'dark');
-    root.style.colorScheme = 'dark';
-    if (body) {
-      body.classList.add('dark');
-      body.setAttribute('data-theme', 'dark');
-    }
-  } else {
-    root.classList.remove('dark');
-    root.setAttribute('data-theme', 'light');
-    root.style.colorScheme = 'light';
-    if (body) {
-      body.classList.remove('dark');
-      body.setAttribute('data-theme', 'light');
-    }
-  }
+const validPages: PageId[] = [
+  'home', 'about', 'services', 'solutions', 'projects', 'process',
+  'technologies', 'pricing', 'estimator', 'careers', 'blog', 'contact',
+  'privacy', 'terms', 'cookies', 'admin', 'enquiry-tracker', 'internships', 'student', 'not-found',
+];
+
+const pageFromHash = (): PageId | null => {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash.replace('#', '') as PageId;
+  return validPages.includes(hash) ? hash : null;
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = [
-        'home', 'about', 'services', 'solutions', 'projects', 'process',
-        'technologies', 'pricing', 'estimator', 'careers', 'blog', 'contact',
-        'privacy', 'terms', 'cookies', 'admin', 'enquiry-tracker', 'internships', 'student', 'not-found'
-      ];
-      if (validPages.includes(hash)) {
-        return hash;
+  const [currentPage, setCurrentPage] = useState<PageId>(() => pageFromHash() ?? 'home');
+
+  // Follow the address bar: Back/Forward and typed #page links switch pages. Other hashes (in-page anchors) are ignored.
+  useEffect(() => {
+    const onHashChange = () => {
+      const page = window.location.hash ? pageFromHash() : 'home';
+      if (page) {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0 });
       }
-    }
-    return 'home';
-  });
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('ab_theme') === 'dark'; // light by default
-    } catch {
-      return false;
-    }
-  });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
   const [isLoadingSupabase, setIsLoadingSupabase] = useState<boolean>(false);
   // Auth state comes from Supabase; admin = role in the server-signed token (RLS enforces it on every query).
   const [session, setSession] = useState<Session | null>(null);
@@ -121,6 +105,11 @@ export default function App() {
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
   const [pendingProgram, setPendingProgram] = useState<InternshipProgramId | null>(null);
+  const [exploreProgram, setExploreProgram] = useState<InternshipProgramId | null>(null);
+  // A program opened from a home card only applies to that one visit of the Internships page.
+  useEffect(() => {
+    if (currentPage !== 'internships') setExploreProgram(null);
+  }, [currentPage]);
   const [adminSection, setAdminSection] = useState<'enquiries' | 'internships'>('enquiries');
   const isAdmin = isAdminUser(session?.user);
 
@@ -232,26 +221,6 @@ export default function App() {
     }
   }, [currentPage]);
 
-  // Handle Theme Preference & Supabase Initial Fetch
-  useEffect(() => {
-    // Ensure DOM classes and attributes are synchronized
-    applyThemeToDOM(darkMode);
-
-    const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'ab_theme' && e.newValue) {
-        const isDark = e.newValue === 'dark';
-        setDarkMode(isDark);
-        applyThemeToDOM(isDark);
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, []);
-
   // Supabase session: restored from storage, or created from an email link (?code=...).
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -306,23 +275,6 @@ export default function App() {
     }
   };
 
-  const handleToggleTheme = () => {
-    setDarkMode((prev) => {
-      const nextTheme = !prev;
-      const themeKey = nextTheme ? 'dark' : 'light';
-      try {
-        localStorage.setItem('ab_theme', themeKey);
-      } catch (err) {
-        console.warn('Could not store theme in localStorage:', err);
-      }
-      applyThemeToDOM(nextTheme);
-      window.dispatchEvent(
-        new CustomEvent('themechange', { detail: { theme: themeKey, isDark: nextTheme } })
-      );
-      return nextTheme;
-    });
-  };
-
   const handleNavigate = (page: PageId, targetId?: string) => {
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -370,7 +322,7 @@ export default function App() {
       country: newEnquiry.country || 'India',
       serviceRequired: newEnquiry.serviceRequired || 'Website Development',
       projectType: newEnquiry.projectType || 'Standard System',
-      estimatedBudget: newEnquiry.estimatedBudget || 'Standard Scope Tier',
+      estimatedBudget: newEnquiry.estimatedBudget || 'Flexible / To Be Decided',
       timeline: newEnquiry.timeline || 'Within 1 to 2 Months',
       description: newEnquiry.description || 'Submitted via web interface',
       heardFrom: newEnquiry.heardFrom || 'Website',
@@ -434,17 +386,12 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#F5F8FC] dark:bg-[#07121F] text-slate-900 dark:text-slate-100 transition-colors ${
-        darkMode ? 'dark' : ''
-      }`}
-      data-theme={darkMode ? 'dark' : 'light'}
-    >
+      className="min-h-screen flex flex-col bg-white text-slate-900">
+      <ScrollProgress />
       {/* Universal Top Bar */}
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
-        darkMode={darkMode}
-        onToggleTheme={handleToggleTheme}
         onOpenEstimator={() => setIsEstimatorOpen(true)}
         newEnquiriesCount={isAdmin ? enquiries.filter((e) => e.status === 'New').length : 0}
         isAdminAuthenticated={isAdmin}
@@ -460,13 +407,18 @@ export default function App() {
               onNavigate={handleNavigate}
               onOpenEstimator={() => setIsEstimatorOpen(true)}
             />
-            <TrustStrip />
+            <StatsBand onSeeProcess={() => handleNavigate('process')} />
             <AboutPreview onNavigate={handleNavigate} />
             <ServicesSection
               onSelectService={handleOpenService}
               onStartProject={handleStartProjectWithService}
             />
-            <InternshipsTeaser onExplore={() => handleNavigate('internships')} />
+            <ProgramsSection
+              onExplore={(id) => {
+                setExploreProgram(id);
+                handleNavigate('internships');
+              }}
+            />
             <SolutionsSection onStartProject={handleStartProjectWithService} />
             <FeaturedProjects
               onSelectProject={(proj) => setSelectedProject(proj)}
@@ -476,7 +428,7 @@ export default function App() {
             <ProcessSection
               onStartProject={() => handleNavigate('contact')}
             />
-            <TechStackSection />
+            <TechStackSection compact />
             <IndustriesSection />
             <FAQSection />
             <FinalCTA
@@ -535,7 +487,7 @@ export default function App() {
           <div className="pt-32 pb-24 text-center">
             <button
               onClick={() => setIsEstimatorOpen(true)}
-              className="px-6 py-3 rounded-lg bg-[#0A84FF] text-white font-semibold text-sm"
+              className="px-6 py-3 rounded-lg bg-[#0596D9] text-white font-semibold text-sm"
             >
               Open Interactive Estimator
             </button>
@@ -565,7 +517,12 @@ export default function App() {
         {currentPage === 'cookies' && <LegalView initialTab="cookies" />}
 
         {currentPage === 'internships' && (
-          <InternshipsView onApply={handleApplyForInternship} onContact={() => handleNavigate('contact')} />
+          <InternshipsView
+            key={exploreProgram ?? 'all'}
+            initialProgramId={exploreProgram}
+            onApply={handleApplyForInternship}
+            onContact={() => handleNavigate('contact')}
+          />
         )}
 
         {currentPage === 'student' &&
@@ -612,6 +569,7 @@ export default function App() {
         {currentPage === 'not-found' && (
           <NotFoundView onGoHome={() => handleNavigate('home')} />
         )}
+        <WelcomePopup enabled={!['admin', 'student', 'enquiry-tracker'].includes(currentPage)} />
       </main>
       </MotionConfig>
 

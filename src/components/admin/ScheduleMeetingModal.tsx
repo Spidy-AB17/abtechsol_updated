@@ -232,30 +232,30 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-white dark:bg-[#081524] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-6">
+      <div className="relative w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-6">
         {/* Top Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/80 dark:bg-[#07121F] flex items-center justify-between">
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold font-display text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold font-display text-slate-900">
                   Schedule Client Meeting
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold">
                   Supabase Live Sync
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Lead: <strong className="text-slate-700 dark:text-slate-200">{enquiry.fullName}</strong> ({enquiry.id}) &middot; {enquiry.serviceRequired}
+              <p className="text-xs text-slate-500">
+                Lead: <strong className="text-slate-700">{enquiry.fullName}</strong> ({enquiry.id}) &middot; {enquiry.serviceRequired}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -264,13 +264,13 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
         {/* Modal Body */}
         <div className="p-5 sm:p-6 space-y-4 max-h-[78vh] overflow-y-auto">
           {/* Target Supabase Field Banner */}
-          <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-2.5 text-xs">
-            <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-xs">
+            <Database className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
-              <div className="font-semibold text-emerald-900 dark:text-emerald-300">
-                Saving Directly to Supabase: <code className="font-mono bg-emerald-100 dark:bg-emerald-900/60 px-1 py-0.5 rounded font-bold text-emerald-900 dark:text-emerald-200">scheduled_meeting</code>
+              <div className="font-semibold text-emerald-900">
+                Saving Directly to Supabase: <code className="font-mono bg-emerald-100 px-1 py-0.5 rounded font-bold text-emerald-900">scheduled_meeting</code>
               </div>
-              <div className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+              <div className="text-[11px] font-mono text-emerald-700">
                 Timestamp: <strong className="break-all">{calculatedIso}</strong>
               </div>
             </div>
@@ -278,13 +278,13 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
 
           {/* Success Announcement if saved */}
           {saveSuccess && (
-            <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-xs text-emerald-900 dark:text-emerald-200 space-y-2 animate-fade-in">
-              <div className="flex items-center gap-2 font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-900 space-y-2 animate-fade-in">
+              <div className="flex items-center gap-2 font-bold text-emerald-700">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Meeting Successfully Saved to Supabase Record!</span>
               </div>
               <p className="text-[11px] leading-relaxed">
-                The timestamp <code className="bg-emerald-100 dark:bg-emerald-900/80 px-1 py-0.5 rounded font-mono font-bold">{savedTimestamp}</code> has been written directly to the <code className="font-mono font-bold">scheduled_meeting</code> column for enquiry <span className="font-bold">{enquiry.id}</span>.
+                The timestamp <code className="bg-emerald-100 px-1 py-0.5 rounded font-mono font-bold">{savedTimestamp}</code> has been written directly to the <code className="font-mono font-bold">scheduled_meeting</code> column for enquiry <span className="font-bold">{enquiry.id}</span>.
               </p>
               {onOpenEmailModal && (
                 <div className="pt-1">
@@ -311,7 +311,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
           )}
 
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -321,29 +321,29 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {/* Date Picker */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#0A84FF]" />
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#0596D9]" />
                 <span>Date:</span>
               </label>
               <input
                 type="date"
                 value={dateInput}
                 onChange={(e) => handleDateChange(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-xs font-semibold focus:outline-none focus:border-[#0A84FF]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:border-[#0596D9]"
               />
             </div>
 
             {/* Time Picker */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#0A84FF]" />
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#0596D9]" />
                 <span>Time (IST):</span>
               </label>
               <input
                 type="time"
                 value={timeInput}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-xs font-semibold focus:outline-none focus:border-[#0A84FF]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:border-[#0596D9]"
               />
             </div>
           </div>
@@ -351,10 +351,10 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
           {/* Combined DateTime-local Input */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <label className="text-[11px] font-mono text-slate-500">
                 Combined Date &amp; Time Picker (`datetime-local`):
               </label>
-              <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+              <span className="text-[11px] font-mono text-emerald-600 font-bold">
                 {new Date(dateTimeLocal).toLocaleString([], {
                   weekday: 'short',
                   year: 'numeric',
@@ -369,7 +369,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
               type="datetime-local"
               value={dateTimeLocal}
               onChange={(e) => handleDateTimeLocalChange(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-xs focus:outline-none focus:border-[#0A84FF]"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-mono text-xs focus:outline-none focus:border-[#0596D9]"
             />
           </div>
 
@@ -382,35 +382,35 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleQuickDatePreset(0)}
-                className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] transition-colors cursor-pointer"
               >
                 Today
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDatePreset(1)}
-                className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] transition-colors cursor-pointer"
               >
                 Tomorrow
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDatePreset(2)}
-                className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] transition-colors cursor-pointer"
               >
                 In 2 Days
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDatePreset(3)}
-                className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] transition-colors cursor-pointer"
               >
                 In 3 Days
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDatePreset(7)}
-                className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] transition-colors cursor-pointer"
               >
                 Next Week
               </button>
@@ -437,8 +437,8 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
                   onClick={() => handleQuickTimePreset(slot.val)}
                   className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
                     timeInput === slot.val
-                      ? 'bg-[#0A84FF] text-white font-bold'
-                      : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                      ? 'bg-[#0596D9] text-white font-bold'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                   }`}
                 >
                   {slot.label}
@@ -450,7 +450,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
           {/* Meeting Platform & Link */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-1.5">
                 <Video className="w-3.5 h-3.5 text-purple-500" />
                 <span>Platform:</span>
               </label>
@@ -467,7 +467,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
                     setMeetingLink('AB TechSol Office, Hassan, Karnataka');
                   }
                 }}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-xs font-semibold"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold"
               >
                 <option value="Google Meet">Google Meet</option>
                 <option value="Zoom">Zoom</option>
@@ -477,7 +477,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-1.5">
                 <LinkIcon className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Meeting Link / Coordinates:</span>
               </label>
@@ -486,14 +486,14 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
                 value={meetingLink}
                 onChange={(e) => setMeetingLink(e.target.value)}
                 placeholder="https://meet.google.com/..."
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-mono text-xs"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-mono text-xs"
               />
             </div>
           </div>
 
           {/* Agenda */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-slate-700 block mb-1.5">
               Consultation Agenda / Notes:
             </label>
             <input
@@ -501,14 +501,14 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
               value={agenda}
               onChange={(e) => setAgenda(e.target.value)}
               placeholder="Requirements Discovery & Architecture Consultation"
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0B1B2B] border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white text-xs"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-xs"
             />
           </div>
         </div>
 
         {/* Modal Footer */}
-        <div className="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-[#07121F] border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+        <div className="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-[11px] font-mono text-slate-500 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
             <span>Updates Supabase record status to 'Meeting Scheduled'</span>
           </div>
@@ -519,7 +519,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
                 type="button"
                 disabled={isDeletingMeeting || isSaving}
                 onClick={handleDeleteMeeting}
-                className="px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer mr-auto"
+                className="px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer mr-auto"
                 title="Cancel and remove meeting record from Supabase"
               >
                 {isDeletingMeeting ? (
@@ -539,7 +539,7 @@ export const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
             >
               Cancel
             </button>
