@@ -28,6 +28,9 @@ import { FAQSection } from './components/home/FAQSection';
 import { FinalCTA } from './components/home/FinalCTA';
 import { ProgramsSection } from './components/home/ProgramsSection';
 import { StatsBand } from './components/home/StatsBand';
+import { PortalBanner } from './components/home/PortalBanner';
+import { OfficeSection } from './components/home/OfficeSection';
+import { NewsSection } from './components/home/NewsSection';
 
 // Dedicated Views
 import { AboutView } from './components/views/AboutView';
@@ -437,6 +440,12 @@ export default function App() {
               />
             </SheetRise>
             <SheetRise>
+              <OfficeSection />
+            </SheetRise>
+            <SheetRise>
+              <PortalBanner onNavigate={handleNavigate} />
+            </SheetRise>
+            <SheetRise>
               <SolutionsSection onStartProject={handleStartProjectWithService} />
             </SheetRise>
             <SheetRise>
@@ -461,6 +470,9 @@ export default function App() {
             </SheetRise>
             <SheetRise>
               <FAQSection />
+            </SheetRise>
+            <SheetRise>
+              <NewsSection onSelectArticle={(post) => setSelectedArticle(post)} onViewAll={() => handleNavigate('blog')} />
             </SheetRise>
             <SheetRise>
               <FinalCTA
